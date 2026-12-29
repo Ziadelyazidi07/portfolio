@@ -1,0 +1,23 @@
+node_modules
+dist
+*.local
+*.tsbuildinfo
+.DS_Store
+.vscode/*
+.idea
+
+# Secrets et fichiers personnels
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.local.*
+
+# Fichiers temporaires
+*.log
+*.tmp
+.cache
+coverage
+.claude/settings.local.json
+Thumbs.db

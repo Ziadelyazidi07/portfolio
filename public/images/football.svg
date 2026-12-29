@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1200" viewBox="0 0 1080 1200" font-family="'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif">
+<title>Tournoi de football</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1228"/><stop offset="1" stop-color="#141b41"/></linearGradient>
+<radialGradient id="ga"><stop offset="0" stop-color="#4fdba0" stop-opacity=".42"/><stop offset="1" stop-color="#4fdba0" stop-opacity="0"/></radialGradient>
+<radialGradient id="gb"><stop offset="0" stop-color="#4fd6e6" stop-opacity=".34"/><stop offset="1" stop-color="#4fd6e6" stop-opacity="0"/></radialGradient>
+<linearGradient id="ab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fdba0"/><stop offset="1" stop-color="#4fd6e6"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fdba0" stop-opacity=".5"/><stop offset="1" stop-color="#4fdba0" stop-opacity="0"/></linearGradient>
+<pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#8fb0ff" fill-opacity=".2"/></pattern>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="24" stdDeviation="26" flood-color="#030817" flood-opacity=".65"/></filter>
+</defs>
+<style>
+.fl{animation:fl 7s ease-in-out infinite alternate}.pl{animation:pl 2.6s ease-in-out infinite}.ds{stroke-dasharray:10 12;animation:ds 1.6s linear infinite}.sc{animation:sc 4s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translateY(-16px)}}@keyframes pl{50%{opacity:.35}}@keyframes ds{to{stroke-dashoffset:-44}}@keyframes sc{to{transform:translateY(270px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="1080" height="1200" fill="url(#bg)"/>
+<circle cx="885.5999999999999" cy="168.00000000000003" r="518.4" fill="url(#ga)"/><circle cx="108" cy="1128" r="486" fill="url(#gb)"/>
+<rect width="1080" height="1200" fill="url(#dots)"/>
+<path d="M240 300H840L1040 1130H40z" fill="#0f4a3c"/><path d="M240 300H840L864.1 400H215.9z" fill="#14604c"/><path d="M191.8 500H888.2L912.3 600H167.7z" fill="#14604c"/><path d="M143.6 700H936.4L960.5 800H119.5z" fill="#14604c"/><path d="M95.39999999999998 900H984.6L1008.7 1000H71.29999999999998z" fill="#14604c"/>
+ <g fill="none" stroke="#dff7ec" stroke-width="6" opacity=".85"><path d="M240 300H840L1040 1130H40z"/><path d="M150 672H930"/><ellipse cx="540" cy="672" rx="150" ry="74"/><path d="M400 300l-22 96H702l-22-96"/><path d="M430 300V200H650V300" stroke-width="10"/></g>
+ <g stroke="#dff7ec" stroke-width="2" opacity=".4"><path d="M452 200V300"/><path d="M474 200V300"/><path d="M496 200V300"/><path d="M518 200V300"/><path d="M540 200V300"/><path d="M562 200V300"/><path d="M584 200V300"/><path d="M606 200V300"/><path d="M628 200V300"/><path d="M430 220H650"/><path d="M430 240H650"/><path d="M430 260H650"/><path d="M430 280H650"/></g>
+ <g transform="translate(250 500) rotate(0) scale(0.62)"><path d="M-62 150v-32a62 62 0 0 1 124 0v32z" fill="#f3b755"/><circle cy="0" r="40" fill="#d9e4ff"/></g><g transform="translate(820 500) rotate(0) scale(0.62)"><path d="M-62 150v-32a62 62 0 0 1 124 0v32z" fill="#4f8cff"/><circle cy="0" r="40" fill="#d9e4ff"/></g><g transform="translate(200 860) rotate(0) scale(0.9)"><path d="M-62 150v-32a62 62 0 0 1 124 0v32z" fill="#4f8cff"/><circle cy="0" r="40" fill="#d9e4ff"/></g><g transform="translate(880 860) rotate(0) scale(0.9)"><path d="M-62 150v-32a62 62 0 0 1 124 0v32z" fill="#f3b755"/><circle cy="0" r="40" fill="#d9e4ff"/></g>
+ <ellipse cx="540" cy="980" rx="110" ry="20" fill="#062a20" opacity=".6"/><g class="fl"><g transform="translate(540 830) rotate(0) scale(1.05)"><circle r="120" fill="#eef3ff"/><path d="M0-46L44-14 27 37H-27L-44-14z" fill="#0f1a36"/><path d="M0-46V-118M44-14l68-24M27 37l42 60M-27 37l-42 60M-44-14l-68-24" stroke="#0f1a36" stroke-width="7"/><path d="M-36-114L0-90l36-24M116-30L92 16l16 36M50 109l-14-38H-36L-50 109M-116-30l24 46-16 36" fill="none" stroke="#0f1a36" stroke-width="7"/></g></g>
+ <text x="540" y="130" font-size="66" fill="#e8eefc" font-weight="700" text-anchor="middle">Tournoi de football</text>
+</svg>
