@@ -64,36 +64,35 @@ const shapes: Record<Motif, React.ReactNode> = {
 }
 
 /** Visuel de remplacement : dégradé, motif géométrique et icône. */
-export function Placeholder({ motif, icon: Icon, warm, hint, className = '' }: {
-  motif: Motif; icon: LucideIcon; warm?: boolean; hint?: string; className?: string
+export function Placeholder({ motif, icon: Icon, hint, className = '' }: {
+  motif: Motif; icon: LucideIcon; hint?: string; className?: string
 }) {
   return (
     <div
       aria-hidden="true"
-      className={`relative grid h-full w-full place-items-center overflow-hidden ${warm ? 'text-warm' : 'text-accent'} ${className}`}
-      style={{ background: 'linear-gradient(150deg, color-mix(in srgb, currentColor 17%, var(--surface-solid)), var(--surface-solid) 78%)' }}
+      className={`relative grid h-full w-full place-items-center overflow-hidden bg-raised text-muted ${className}`}
     >
       <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" strokeWidth="1.25" className="absolute inset-0 h-full w-full opacity-60">
         {shapes[motif]}
       </svg>
-      <Icon strokeWidth={1.4} className="relative h-14 w-14 rounded-full bg-solid p-3.5 shadow-[0_0_0_1px_var(--line)]" />
+      <span className="relative grid h-14 w-14 place-items-center rounded-full bg-surface text-ink shadow-[0_0_0_1px_var(--line)]"><Icon size={24} /></span>
       {import.meta.env.DEV && hint && (
-        <span className="absolute bottom-2 left-2 rounded bg-solid px-1.5 py-0.5 font-mono text-[11px] text-muted">{hint}.jpg</span>
+        <span className="absolute bottom-2 left-2 rounded bg-surface px-1.5 py-0.5 font-mono text-[11px] text-muted">{hint}.jpg</span>
       )}
     </div>
   )
 }
 
 /** Couverture : photo en plein cadre, ou écrans de téléphone côte à côte s'ils sont en portrait. */
-export function Cover({ photos, alt, imageKey, motif, icon, warm, eager }: {
-  photos: Photo[]; alt: string; imageKey: string; motif: Motif; icon: LucideIcon; warm?: boolean; eager?: boolean
+export function Cover({ photos, alt, imageKey, motif, icon, eager }: {
+  photos: Photo[]; alt: string; imageKey: string; motif: Motif; icon: LucideIcon; eager?: boolean
 }) {
-  if (!photos.length) return <Placeholder motif={motif} icon={icon} warm={warm} hint={imageKey} />
+  if (!photos.length) return <Placeholder motif={motif} icon={icon} hint={imageKey} />
   const loading = eager ? 'eager' : 'lazy'
   const phones = photos.filter((p) => p.height > p.width * 1.7).slice(0, 3)
   if (photos[0].height > photos[0].width * 1.7 && phones.length === 3) {
     return (
-      <div className="flex h-full w-full justify-center gap-[4%] overflow-hidden px-[7%] pt-[6%]" style={{ background: 'linear-gradient(150deg, var(--device-1), var(--device-2))' }}>
+      <div className="flex h-full w-full justify-center gap-[4%] overflow-hidden bg-raised px-[7%] pt-[6%]">
         {phones.map((p, i) => (
           <img key={p.src} src={p.src} width={p.width} height={p.height} loading={loading} alt={i ? '' : alt}
             className={`h-fit w-[27%] max-w-44 rounded-[9%/4.500%] ${i === 1 ? '' : 'mt-[7%]'}`} />

@@ -7,7 +7,7 @@ export function useTheme() {
     const next = !document.documentElement.classList.contains('dark')
     const apply = () => {
       document.documentElement.classList.toggle('dark', next)
-      document.querySelector('meta[name=theme-color]')?.setAttribute('content', next ? '#080e1d' : '#f4f6fb')
+      document.querySelector('meta[name=theme-color]')?.setAttribute('content', next ? '#0b0f17' : '#f8fafc')
       flushSync(() => setDark(next))
     }
     // Fondu natif quand le navigateur le propose, sinon changement direct.

@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion'
 import { useEffect, useMemo, useState } from 'react'
 import { Lightbox, type Slide } from '../components/Lightbox'
-import { trackPointer } from '../components/Card'
 import { ease } from '../components/Motion'
 import { Filters, PageHeader } from '../components/Ui'
 import { Placeholder } from '../components/Visual'
@@ -85,14 +84,14 @@ export default function Gallery() {
               {col.tiles.map((t) => (
                 <li key={t.id}>
                   {t.slide ? (
-                    <button type="button" onClick={() => setOpen(slides.indexOf(t.slide!))} aria-label={`Agrandir : ${t.title}`} onPointerMove={trackPointer}
+                    <button type="button" onClick={() => setOpen(slides.indexOf(t.slide!))} aria-label={`Agrandir : ${t.title}`}
                       className="group card lift block w-full overflow-hidden" style={{ aspectRatio: t.ratio }}>
                       <img src={t.slide.src} width={t.slide.width} height={t.slide.height} alt="" loading="lazy" className="h-full w-full object-cover" />
-                      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 bg-linear-to-t from-[#050a18]/90 to-transparent px-4 pt-12 pb-3 text-left text-[15px] leading-snug font-semibold text-white opacity-0 sm:px-5 sm:pb-4 [@media(hover:none)]:opacity-100 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">{t.title}</span>
+                      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 bg-linear-to-t from-[#0b0f17]/90 to-transparent px-4 pt-12 pb-3 text-left text-[15px] leading-snug font-semibold text-white opacity-0 sm:px-5 sm:pb-4 [@media(hover:none)]:opacity-100 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">{t.title}</span>
                     </button>
                   ) : (
                     <figure className="card overflow-hidden">
-                      <div style={{ aspectRatio: t.ratio }}><Placeholder motif={t.album!.motif} icon={t.album!.icon} warm={t.category === 'rotary' || t.category === 'bde'} hint={t.album!.imageKey} /></div>
+                      <div style={{ aspectRatio: t.ratio }}><Placeholder motif={t.album!.motif} icon={t.album!.icon} hint={t.album!.imageKey} /></div>
                       <figcaption className="px-5 py-3.5"><span className="font-semibold">{t.title}</span> <span className="text-sm text-muted">Photos à venir</span></figcaption>
                     </figure>
                   )}

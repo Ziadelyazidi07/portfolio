@@ -21,9 +21,9 @@ function SkillExplorer() {
           const on = id === group
           return (
             <button key={id} type="button" aria-pressed={on} onClick={() => { setGroup(id); setPicked(null) }}
-              className={`relative flex min-h-11 items-center gap-3 rounded-lg px-3.5 text-left text-[15px] font-medium transition-colors ${on ? 'text-white' : 'text-muted hover:text-ink'}`}>
-              {on && <motion.span layoutId="skill-group" className="absolute inset-0 rounded-lg bg-button" transition={{ type: 'spring', bounce: 0.15, duration: 0.45 }} />}
-              <Icon size={18} aria-hidden className="relative" /><span className="relative">{label}</span>
+              className={`relative flex min-h-11 items-center gap-3 rounded-lg px-3.5 text-left text-[15px] font-medium transition-colors ${on ? 'text-on-accent' : 'text-muted hover:text-ink'}`}>
+              {on && <motion.span layoutId="skill-group" className="absolute inset-0 rounded-lg bg-accent" transition={{ type: 'spring', bounce: 0.15, duration: 0.45 }} />}
+              <Icon size={20} aria-hidden className="relative" /><span className="relative">{label}</span>
             </button>
           )
         })}
@@ -40,7 +40,7 @@ function SkillExplorer() {
                   <li key={item}>
                     {count ? (
                       <button type="button" aria-pressed={picked === item} onClick={() => setPicked(picked === item ? null : item)}
-                        className={`min-h-11 rounded-md px-3 font-mono text-sm transition-colors ${picked === item ? 'bg-button text-white' : 'bg-raised hover:text-accent'}`}>
+                        className={`min-h-11 rounded-md px-3 font-mono text-sm transition-colors ${picked === item ? 'bg-accent text-on-accent' : 'bg-raised hover:text-accent'}`}>
                         {item}
                       </button>
                     ) : (
@@ -101,13 +101,13 @@ export default function About() {
             {about.intro.map((p) => <p key={p}>{p}</p>)}
             <div className="pt-2"><CvButton className="max-sm:w-full" /></div>
           </div>
-          <div className="px-5"><Portrait className="mx-auto w-full max-w-xs lg:max-w-none" /></div>
+          <div><Portrait className="mx-auto w-full max-w-xs lg:max-w-none" /></div>
         </div>
 
         <section className="mt-16 border-y border-line py-11 sm:mt-20 sm:py-14">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
             <Reveal>
-              <h2 className="text-lg font-semibold text-accent">{about.vision.title}</h2>
+              <h2 className="text-lg font-semibold text-muted">{about.vision.title}</h2>
               <p className="display mt-3 text-[clamp(1.6rem,3.4vw,2.3rem)] leading-tight">{about.vision.statement}</p>
             </Reveal>
             <dl className="space-y-6">

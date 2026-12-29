@@ -2,17 +2,18 @@ import { motion } from 'framer-motion'
 import { ArrowRight, FileText } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Card } from '../components/Card'
-import { Counter, ease, LetterReveal, Reveal, Typewriter } from '../components/Motion'
+import { Counter, ease, Reveal, Typewriter } from '../components/Motion'
 import { CertBadge } from '../components/CertBadge'
 import { Portrait } from '../components/Portrait'
 import { ProjectCard } from '../components/ProjectCard'
+import { SecurityNotice } from '../components/SecurityNotice'
 import { ButtonLink, CvButton, SectionTitle } from '../components/Ui'
 import { Cover } from '../components/Visual'
 import { availability, certifications, cvVersions, education, engagements, profile, projects, stats } from '../data/portfolioData'
 import { photosFor } from '../lib/media'
 
 const rise = (delay: number) => ({
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 0, y: 10 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.6, delay, ease },
 })
@@ -26,10 +27,10 @@ export default function Home() {
 
   return (
     <>
-      <section className="wrap-page grid items-center gap-12 pt-10 pb-14 sm:gap-14 sm:pt-12 sm:pb-16 lg:min-h-[calc(100dvh-13rem)] lg:grid-cols-[1.55fr_1fr] lg:gap-20 lg:pt-10">
-        <div>
+      <section className="wrap-page grid grid-cols-1 items-center gap-12 pt-12 pb-16 md:grid-cols-12 md:gap-10 lg:pt-16 lg:pb-20">
+        <div className="md:col-span-7">
           <h1>
-            <span className="display block text-[clamp(2.6rem,11.5vw,3.6rem)] sm:text-[clamp(3.6rem,8.2vw,5.6rem)] leading-[0.98]"><LetterReveal text={`${profile.firstName} ${profile.lastName}`} /></span>
+            <motion.span {...rise(0)} className="display block text-[clamp(2.5rem,11.5vw,3.5rem)] leading-none md:text-[clamp(3rem,6.4vw,5rem)]">{profile.firstName} {profile.lastName}</motion.span>
             <motion.span {...rise(0.05)} className="mt-4 block text-lg font-medium text-muted sm:text-xl">{profile.title}</motion.span>
           </h1>
           <motion.p {...rise(0.08)} className="mt-6 min-h-[2.7em] text-[clamp(1.3rem,2.7vw,1.85rem)] leading-snug font-semibold sm:min-h-[1.4em]">
@@ -37,13 +38,13 @@ export default function Home() {
           </motion.p>
           <motion.p {...rise(0.16)} className="mt-4 max-w-xl text-[17px] text-muted sm:text-lg">{profile.summary}</motion.p>
           <motion.div {...rise(0.24)} className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
-            <ButtonLink to="/projects" className="max-sm:col-span-2 max-sm:min-h-12">Voir mes projets <ArrowRight size={18} aria-hidden /></ButtonLink>
+            <ButtonLink to="/projects" className="max-sm:col-span-2 max-sm:min-h-12">Voir mes projets <ArrowRight size={20} aria-hidden /></ButtonLink>
             <CvButton className="max-sm:min-h-12 max-sm:px-2" />
             <ButtonLink to="/contact" variant="secondary" className="max-sm:min-h-12 max-sm:px-2">Me contacter</ButtonLink>
           </motion.div>
-          <motion.p {...rise(0.32)} className="mt-6 font-medium text-accent-2">{availability.short}</motion.p>
+          <motion.p {...rise(0.32)} className="mt-6 font-medium">{availability.short}</motion.p>
         </div>
-        <div className="px-5"><Portrait className="mx-auto w-full max-w-[20rem] sm:max-w-sm lg:max-w-none" /></div>
+        <div className="md:col-span-5 lg:col-span-4 lg:col-start-9"><Portrait className="mx-auto w-full max-w-[20rem] md:max-w-none" /></div>
       </section>
 
       <section aria-label="Mon parcours en chiffres" className="border-y border-line bg-surface">
@@ -80,7 +81,7 @@ export default function Home() {
                 <p className="font-mono text-[13px] text-accent">{s.period}</p>
                 <h3 className="mt-1 text-lg leading-snug font-bold">{s.title}</h3>
                 <p className="mt-1 text-muted">{s.place}</p>
-                {s.badges && <p className="mt-2 text-[15px] font-medium text-accent-2">{s.badges.slice(1).join('. ')}</p>}
+                {s.badges && <p className="mt-2 text-[15px] font-medium">{s.badges.slice(1).join('. ')}</p>}
               </Reveal>
             </li>
           ))}
@@ -107,7 +108,7 @@ export default function Home() {
           {cvVersions.map((v, i) => (
             <Reveal key={v.id} delay={i * 0.08}>
               <Card lift className="flex h-full items-center gap-4 p-5 sm:gap-5 sm:p-6">
-                <FileText size={34} strokeWidth={1.4} aria-hidden className="shrink-0 text-accent" />
+                <FileText size={24} aria-hidden className="shrink-0 text-accent" />
                 <div className="flex-1">
                   <h3 className="text-xl font-bold"><Link to={`/cv?version=${v.id}`} className="cover-link">{v.label}</Link></h3>
                   <p className="mt-1 text-muted">{v.description}</p>
@@ -125,17 +126,22 @@ export default function Home() {
         <div className="grid gap-6 md:grid-cols-3">
           {community.map((e, i) => (
             <Reveal key={e.organisation} delay={i * 0.08}>
-              <Card warm lift className="flex h-full flex-col overflow-hidden">
-                <div className="aspect-[16/10]"><Cover photos={photosFor(e.imageKey)} alt={e.organisation} imageKey={e.imageKey} motif={e.motif} icon={e.icon} warm /></div>
+              <Card lift className="flex h-full flex-col overflow-hidden">
+                <div className="aspect-[16/10]"><Cover photos={photosFor(e.imageKey)} alt={e.organisation} imageKey={e.imageKey} motif={e.motif} icon={e.icon} /></div>
                 <div className="p-5 sm:p-6">
                   <h3 className="text-xl font-bold"><Link to="/leadership" className="cover-link">{e.organisation}</Link></h3>
-                  <p className="mt-1.5 text-warm">{e.role}</p>
+                  <p className="mt-1.5 text-muted">{e.role}</p>
                   {e.period && <p className="mt-1 text-sm text-muted">{e.period}</p>}
                 </div>
               </Card>
             </Reveal>
           ))}
         </div>
+      </section>
+
+      <section className="wrap-page pt-18 sm:pt-24">
+        <SectionTitle title="Sécurité & gouvernance" to="/security" linkLabel="Lire la politique complète" />
+        <SecurityNotice compact />
       </section>
     </>
   )

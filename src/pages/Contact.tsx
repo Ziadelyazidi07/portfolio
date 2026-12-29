@@ -68,7 +68,7 @@ export default function Contact() {
         <label htmlFor={name} className="mb-1.5 block font-medium">{label}</label>
         <Tag id={name} name={name} {...props} value={values[name]} required aria-invalid={!!errors[name]} aria-describedby={errors[name] ? `${name}-error` : undefined}
           onChange={(e) => { setValues({ ...values, [name]: e.target.value }); if (errors[name]) setErrors({ ...errors, [name]: undefined }) }}
-          className={`w-full rounded-lg bg-solid px-4 py-3 text-base shadow-[inset_0_0_0_1px_var(--line)] transition-shadow focus:shadow-[inset_0_0_0_2px_var(--accent)] focus:outline-none ${errors[name] ? 'shadow-[inset_0_0_0_1.5px_var(--error)]' : ''}`} />
+          className={`w-full rounded-lg bg-surface px-4 py-3 text-base shadow-[inset_0_0_0_1px_var(--line)] transition-shadow focus:shadow-[inset_0_0_0_2px_var(--accent)] focus:outline-none ${errors[name] ? 'shadow-[inset_0_0_0_1.5px_var(--error)]' : ''}`} />
         {errors[name] && <p id={`${name}-error`} className="mt-1.5 text-[15px] text-error">{errors[name]}</p>}
       </div>
     )
@@ -81,9 +81,9 @@ export default function Contact() {
       <PageHeader title="Travaillons ensemble">Un stage, un projet ou une question : écrivez-moi.</PageHeader>
       <div className="wrap-page">
         <Reveal>
-          <section aria-label="Disponibilité" className="card overflow-hidden p-5 sm:p-9" style={{ background: 'linear-gradient(110deg, color-mix(in srgb, var(--accent) 20%, var(--surface-solid)), var(--surface-solid))' }}>
+          <section aria-label="Disponibilité" className="card overflow-hidden p-5 sm:p-9">
             <h2 className="display max-w-3xl text-[clamp(1.4rem,3vw,2.1rem)]">{availability.full}</h2>
-            <p className="mt-4 font-mono text-sm text-accent-2">{availability.domains.join(' · ')}</p>
+            <p className="mt-4 font-mono text-sm text-muted">{availability.domains.join(' · ')}</p>
           </section>
         </Reveal>
         <div className="mt-12 grid gap-12 sm:mt-14 sm:gap-14 lg:grid-cols-[1.4fr_1fr]">
@@ -96,7 +96,7 @@ export default function Contact() {
             {field('subject', 'Objet', {})}
             {field('message', 'Message', { rows: 6 })}
             <button type="submit" disabled={status === 'sending'} className={`${buttonStyles.primary} max-sm:min-h-12 max-sm:w-full disabled:opacity-60`}>
-              <Send size={17} aria-hidden /> {status === 'sending' ? 'Envoi en cours…' : direct ? 'Envoyer le message' : 'Préparer l’e-mail'}
+              <Send size={16} aria-hidden /> {status === 'sending' ? 'Envoi en cours…' : direct ? 'Envoyer le message' : 'Préparer l’e-mail'}
             </button>
             {!direct && status === 'idle' && <p className="text-[15px] text-muted">Votre messagerie s’ouvrira avec le message prêt à envoyer.</p>}
             <p role="status">
@@ -112,7 +112,7 @@ export default function Contact() {
                 <a href={`mailto:${profile.email}`} className={`${row} min-w-0 [overflow-wrap:anywhere]`}><Mail size={20} aria-hidden className="shrink-0" /> {profile.email}</a>
                 <button type="button" aria-label={copied ? 'Adresse copiée' : 'Copier l’adresse e-mail'} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-muted hover:bg-raised hover:text-ink"
                   onClick={() => navigator.clipboard?.writeText(profile.email).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000) }).catch(() => {})}>
-                  {copied ? <Check size={18} /> : <Copy size={18} />}
+                  {copied ? <Check size={20} /> : <Copy size={20} />}
                 </button>
               </li>
               <li><a href={profile.linkedin} target="_blank" rel="noreferrer" className={row}><LinkedinIcon className="h-5 w-5" /> LinkedIn</a></li>

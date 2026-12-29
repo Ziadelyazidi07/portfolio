@@ -10,14 +10,14 @@ export function ArchitectureDiagram({ steps }: { steps: Project['architecture'] 
       {steps.map((step, i) => (
         <Fragment key={step.label}>
           {i > 0 && (
-            <li aria-hidden="true" className="grid shrink-0 place-items-center text-accent-2">
+            <li aria-hidden="true" className="grid shrink-0 place-items-center text-muted">
               <svg viewBox="0 0 48 12" className="my-3 h-3 w-12 rotate-90 lg:my-0 lg:rotate-0" fill="none" stroke="currentColor" strokeWidth="1.500">
                 <path className="flow-line" d="M0 6h42" /><path d="m38 2 5 4-5 4" />
               </svg>
             </li>
           )}
           <motion.li
-            className="flex flex-1 flex-col rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--line)]"
+            className="flex flex-1 flex-col rounded-lg bg-surface p-4 shadow-[inset_0_0_0_1px_var(--line)]"
             initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
             transition={{ duration: 0.45, delay: i * 0.12, ease }}
           >

@@ -25,7 +25,7 @@ export function Lightbox({ slides, index, onChange, onClose }: {
 
   const slide = open ? slides[index] : null
   const go = (d: number) => index !== null && onChange((index + d + slides.length) % slides.length)
-  const control = 'grid h-13 w-13 place-items-center rounded-full bg-[#14213f] text-white transition-colors hover:bg-[#2860e6]'
+  const control = 'grid h-13 w-13 place-items-center rounded-full bg-[#1f2937] text-white transition-colors hover:bg-[#374151]'
 
   return (
     <dialog
@@ -56,12 +56,12 @@ export function Lightbox({ slides, index, onChange, onClose }: {
             />
           </AnimatePresence>
           </div>
-          <p aria-live="polite" className="text-center">{slide.caption} <span className="ml-2 font-mono text-sm text-[#b6c3e0]">{index! + 1}/{slides.length}</span></p>
+          <p aria-live="polite" className="text-center">{slide.caption} <span className="ml-2 font-mono text-sm text-[#cbd5e1] tabular-nums">{index! + 1}/{slides.length}</span></p>
           <div className="pointer-events-auto flex gap-4 sm:gap-3">
-            {slides.length > 1 && <button type="button" onClick={() => go(-1)} aria-label="Photo précédente" className={`${control} sm:fixed sm:top-1/2 sm:left-5`}><ChevronLeft /></button>}
-            {slides.length > 1 && <button type="button" onClick={() => go(1)} aria-label="Photo suivante" className={`${control} sm:fixed sm:top-1/2 sm:right-5`}><ChevronRight /></button>}
+            {slides.length > 1 && <button type="button" onClick={() => go(-1)} aria-label="Photo précédente" className={`${control} sm:fixed sm:top-1/2 sm:left-5`}><ChevronLeft size={24} /></button>}
+            {slides.length > 1 && <button type="button" onClick={() => go(1)} aria-label="Photo suivante" className={`${control} sm:fixed sm:top-1/2 sm:right-5`}><ChevronRight size={24} /></button>}
             <a href={slide.src} target="_blank" rel="noreferrer" aria-label="Ouvrir l’image en taille réelle" className={`${control} sm:fixed sm:top-5 sm:right-21`}><Maximize2 size={20} /></a>
-            <button type="button" onClick={onClose} aria-label="Fermer" className={`${control} sm:fixed sm:top-5 sm:right-5`}><X /></button>
+            <button type="button" onClick={onClose} aria-label="Fermer" className={`${control} sm:fixed sm:top-5 sm:right-5`}><X size={24} /></button>
           </div>
         </div>
       )}

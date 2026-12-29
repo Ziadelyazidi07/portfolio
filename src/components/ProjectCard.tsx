@@ -15,8 +15,8 @@ export function ProjectCard({ project: p, wide }: { project: Project; wide?: boo
         <h3 className={`font-bold [overflow-wrap:anywhere] ${p.title.length > 40 ? 'text-lg' : wide ? 'text-2xl lg:text-3xl' : 'text-xl'}`}>
           <Link to={`/projects/${p.slug}`} className="cover-link">{p.title}</Link>
         </h3>
-        <p className="mt-1.5 text-sm text-accent">{[p.context, p.date].filter(Boolean).join(', ')}</p>
-        <p className="mt-3 mb-5 text-muted">{p.summary}</p>
+        <p className="mt-1.5 text-sm text-muted">{[p.context, p.date].filter(Boolean).join(', ')}</p>
+        <p className="mt-3 mb-5">{p.summary}</p>
         <div className={wide ? '' : 'mt-auto'}><Stack items={p.stack} max={5} /></div>
       </div>
     </Card>

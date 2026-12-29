@@ -38,7 +38,7 @@ function Summary() {
     target?.focus({ preventScroll: true })
   }
   return (
-    <nav aria-label="Sommaire de l’étude de cas" className="sticky top-20 z-30 -mx-3 mt-12 border-b border-line bg-bg/90 px-3 backdrop-blur-lg">
+    <nav aria-label="Sommaire de l’étude de cas" className="sticky top-20 z-30 -mx-3 mt-12 border-b border-line bg-bg px-3">
       <ul ref={list} className="relative flex gap-1 overflow-x-auto [scrollbar-width:none]">
         {sections.map((s) => {
           const on = s.id === active
@@ -81,7 +81,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
             <Reveal key={group.area} className="grid gap-x-10 gap-y-3 py-6 md:grid-cols-[15rem_1fr]">
               <h3 className="text-lg font-bold">{group.area}</h3>
               <ul className="space-y-2.5">
-                {group.items.map((item) => <li key={item} className="flex gap-3"><Check size={18} aria-hidden className="mt-1 shrink-0 text-accent-2" /><span>{item}</span></li>)}
+                {group.items.map((item) => <li key={item} className="flex gap-3"><Check size={20} aria-hidden className="mt-1 shrink-0 text-accent" /><span>{item}</span></li>)}
               </ul>
             </Reveal>
           ))}
@@ -97,7 +97,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
               {p.flow.map((step, i) => (
                 <li key={step}>
                   <Reveal delay={i * 0.07} className="relative flex gap-4">
-                    <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-solid font-mono text-sm text-accent shadow-[inset_0_0_0_1.5px_var(--accent)]">{i + 1}</span>
+                    <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-surface font-mono text-sm text-accent shadow-[inset_0_0_0_1px_var(--line-strong)]">{i + 1}</span>
                     <span className="pt-0.5">{step}</span>
                   </Reveal>
                 </li>
@@ -116,7 +116,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
         {p.schemas?.map((s) => (
           <Reveal key={s.file} className="mt-14">
             <figure>
-              <a href={`${import.meta.env.BASE_URL}images/${s.file}`} target="_blank" rel="noreferrer" aria-label="Ouvrir le schéma en grand" className="card lift block overflow-hidden bg-[#0a1228]! p-3 sm:p-5">
+              <a href={`${import.meta.env.BASE_URL}images/${s.file}`} target="_blank" rel="noreferrer" aria-label="Ouvrir le schéma en grand" className="card lift block overflow-hidden bg-[#0b0f17]! p-3 sm:p-5">
                 <img src={`${import.meta.env.BASE_URL}images/${s.file}`} alt={s.caption} loading="lazy" className="mx-auto max-h-[56rem] w-full object-contain" />
               </a>
               <figcaption className="mt-3 text-sm text-muted">{s.caption} Cliquez pour l’agrandir.</figcaption>
@@ -131,7 +131,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
             <li key={c.problem}>
               <Reveal delay={i * 0.08} className="card flex h-full flex-col p-5 sm:p-6">
                 <h3 className="text-lg leading-snug font-bold">{c.problem}</h3>
-                <p className="mt-4 border-t border-line pt-4 text-muted"><span className="font-semibold text-accent-2">Solution : </span>{c.solution}</p>
+                <p className="mt-4 border-t border-line pt-4 text-muted"><span className="font-semibold text-ink">Solution : </span>{c.solution}</p>
               </Reveal>
             </li>
           ))}
@@ -141,9 +141,9 @@ export function CaseStudy({ project: p }: { project: Project }) {
       <Section index={4}>
         <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
           {p.results.metrics.map((m, i) => (
-            <Reveal key={m.label} delay={i * 0.08} className="flex flex-col-reverse justify-end border-t-2 border-accent pt-4">
+            <Reveal key={m.label} delay={i * 0.08} className="flex flex-col-reverse justify-end border-t border-ink pt-4">
               <dt className="mt-1.5 text-[15px] leading-snug text-muted">{m.label}</dt>
-              <dd className="display text-[clamp(1.6rem,3.4vw,2.6rem)] leading-tight">{m.value}</dd>
+              <dd className="display text-[clamp(1.6rem,3.4vw,2.6rem)] leading-tight tabular-nums">{m.value}</dd>
             </Reveal>
           ))}
         </dl>

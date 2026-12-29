@@ -23,7 +23,7 @@ export default function ProjectDetail() {
 
   return (
     <article className="wrap-page pt-5 sm:pt-8">
-      <Link to="/projects" className="inline-flex min-h-11 items-center gap-2 font-medium text-muted hover:text-ink"><ArrowLeft size={18} aria-hidden /> Tous les projets</Link>
+      <Link to="/projects" className="inline-flex min-h-11 items-center gap-2 font-medium text-muted hover:text-ink"><ArrowLeft size={20} aria-hidden /> Tous les projets</Link>
       <header className="mt-4 grid gap-8 sm:mt-6 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
         <div>
           <h1 className={`display [overflow-wrap:anywhere] ${p.title.length > 40 ? 'text-[clamp(1.5rem,3.6vw,2.5rem)]' : 'text-[clamp(2.1rem,5.5vw,3.75rem)]'}`}>{p.title}</h1>
@@ -31,8 +31,8 @@ export default function ProjectDetail() {
           {(p.repo || p.repoStatus) && (
             <div className="mt-7">
               {p.repoPrivate || p.repoStatus
-                ? <p className="flex flex-wrap items-center gap-x-2 text-muted"><Lock size={17} aria-hidden className="shrink-0" /> <span>{p.repoStatus ?? 'Dépôt privé'}</span> <Link to="/contact" className="inline-flex min-h-11 items-center font-semibold text-accent underline-offset-4 hover:underline">démonstration sur demande</Link></p>
-                : <a href={p.repo} target="_blank" rel="noreferrer" className={buttonStyles.primary}><GithubIcon className="h-4.5 w-4.5" /> Voir le code <ArrowUpRight size={17} aria-hidden /></a>}
+                ? <p className="flex flex-wrap items-center gap-x-2 text-muted"><Lock size={16} aria-hidden className="shrink-0" /> <span>{p.repoStatus ?? 'Dépôt privé'}</span> <Link to="/contact" className="inline-flex min-h-11 items-center font-semibold text-accent underline-offset-4 hover:underline">démonstration sur demande</Link></p>
+                : <a href={p.repo} target="_blank" rel="noreferrer" className={buttonStyles.primary}><GithubIcon className="h-4 w-4" /> Voir le code <ArrowUpRight size={16} aria-hidden /></a>}
             </div>
           )}
         </div>

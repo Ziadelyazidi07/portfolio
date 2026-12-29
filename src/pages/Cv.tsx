@@ -18,7 +18,7 @@ function Message({ title, children }: { title: string; children: React.ReactNode
   return (
     <div className="card grid min-h-96 place-items-center p-8 text-center">
       <div className="flex max-w-lg flex-col items-center gap-4">
-        <FileText size={44} strokeWidth={1.3} aria-hidden className="text-accent" />
+        <FileText size={24} aria-hidden className="text-accent" />
         <h2 className="display text-2xl">{title}</h2>
         {children}
       </div>
@@ -30,8 +30,8 @@ function CvActions({ cv, large }: { cv: Version; large?: boolean }) {
   const size = large ? 'min-h-13 w-full text-base' : ''
   return (
     <>
-      <a href={cv.url ?? undefined} target="_blank" rel="noreferrer" className={`${large ? buttonStyles.primary : buttonStyles.secondary} ${size}`}><SquareArrowOutUpRight size={18} aria-hidden /> Ouvrir le PDF</a>
-      <a href={cv.url ?? undefined} download={cv.downloadAs} className={`${large ? buttonStyles.secondary : buttonStyles.primary} ${size}`}><Download size={18} aria-hidden /> Télécharger</a>
+      <a href={cv.url ?? undefined} target="_blank" rel="noreferrer" className={`${large ? buttonStyles.primary : buttonStyles.secondary} ${size}`}><SquareArrowOutUpRight size={20} aria-hidden /> Ouvrir le PDF</a>
+      <a href={cv.url ?? undefined} download={cv.downloadAs} className={`${large ? buttonStyles.secondary : buttonStyles.primary} ${size}`}><Download size={20} aria-hidden /> Télécharger</a>
     </>
   )
 }
@@ -41,9 +41,9 @@ function CompactViewer({ cv }: { cv: Version }) {
   return (
     <div className="card flex min-h-[min(30rem,58dvh)] flex-col items-center justify-center gap-5 p-5 sm:p-8">
       <a href={cv.url ?? undefined} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true" className="w-30 rounded-md bg-white p-3 shadow-[0_0_0_1px_rgb(15_23_42/0.1),var(--shadow)] transition-transform active:scale-[0.98]">
-        <span className="flex items-center gap-2.5"><span className="h-6 w-6 rounded-full bg-[#c9d8f7]" /><span className="flex-1 space-y-1.5"><span className="block h-2 rounded-full bg-[#1f56dc]" /><span className="block h-1.5 w-2/3 rounded-full bg-[#c3ccdd]" /></span></span>
+        <span className="flex items-center gap-2.5"><span className="h-6 w-6 rounded-full bg-[#cbd5e1]" /><span className="flex-1 space-y-1.5"><span className="block h-2 rounded-full bg-[#1d4ed8]" /><span className="block h-1.5 w-2/3 rounded-full bg-[#cbd5e1]" /></span></span>
         {[[90, 100, 72], [100, 84, 94], [96, 66, 88]].map((lines, i) => (
-          <span key={i} className="mt-3 block space-y-1"><span className="block h-1.5 w-1/3 rounded-full bg-[#7fa3ee]" />{lines.map((w) => <span key={w} className="block h-1 rounded-full bg-[#dbe1ec]" style={{ width: `${w}%` }} />)}</span>
+          <span key={i} className="mt-3 block space-y-1"><span className="block h-1.5 w-1/3 rounded-full bg-[#94a3b8]" />{lines.map((w) => <span key={w} className="block h-1 rounded-full bg-[#e2e8f0]" style={{ width: `${w}%` }} />)}</span>
         ))}
       </a>
       <div className="text-center"><h2 className="display text-2xl">CV {cv.label}</h2><p className="mt-2 text-muted">{cv.description}</p></div>
@@ -58,7 +58,7 @@ function Viewer({ cv }: { cv: Version }) {
     return (
       <Message title="Ce CV sera bientôt disponible">
         <p className="text-muted">Je vous l’envoie volontiers par e-mail en attendant.</p>
-        <ButtonLink to="/contact?objet=cv"><Mail size={18} aria-hidden /> Demander mon CV</ButtonLink>
+        <ButtonLink to="/contact?objet=cv"><Mail size={20} aria-hidden /> Demander mon CV</ButtonLink>
         {import.meta.env.DEV && (
           <p className="mt-2 rounded-lg bg-raised px-4 py-3 text-sm">
             Visible uniquement en local : dépose le fichier dans <code className="font-mono text-accent">public/cv/{cv.file}</code>
@@ -101,13 +101,13 @@ export default function Cv() {
       <PageHeader title="Mon CV">Choisissez une version, puis ouvrez-la ou téléchargez-la.</PageHeader>
       <div className="wrap-page">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div role="tablist" aria-label="Version du CV" onKeyDown={onKeyDown} className="flex rounded-xl bg-surface max-sm:w-full p-1 shadow-[inset_0_0_0_1px_var(--line)]">
+          <div role="tablist" aria-label="Version du CV" onKeyDown={onKeyDown} className="flex rounded-lg bg-surface max-sm:w-full p-1 shadow-[inset_0_0_0_1px_var(--line)]">
             {cvs.map((c) => {
               const on = c.id === cv.id
               return (
                 <button key={c.id} id={`cv-tab-${c.id}`} type="button" role="tab" aria-selected={on} aria-controls="cv-panel" tabIndex={on ? 0 : -1} onClick={() => select(c.id)}
-                  className={`relative min-h-11 rounded-lg px-3 font-semibold whitespace-nowrap max-sm:flex-1 sm:px-5 transition-colors ${on ? 'text-white' : 'text-muted hover:text-ink'}`}>
-                  {on && <motion.span layoutId="cv-tab" className="absolute inset-0 rounded-lg bg-button" transition={{ type: 'spring', bounce: 0.18, duration: 0.5 }} />}
+                  className={`relative min-h-11 rounded-lg px-3 font-semibold whitespace-nowrap max-sm:flex-1 sm:px-5 transition-colors ${on ? 'text-on-accent' : 'text-muted hover:text-ink'}`}>
+                  {on && <motion.span layoutId="cv-tab" className="absolute inset-0 rounded-lg bg-accent" transition={{ type: 'spring', bounce: 0.18, duration: 0.5 }} />}
                   <span className="relative">{c.label}</span>
                 </button>
               )

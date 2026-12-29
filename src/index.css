@@ -5,83 +5,51 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Deux accents porteurs de sens : le bleu pour l'ingénierie, l'ambre pour l'associatif. */
+/* Neutres précis et un seul accent. Tout le site lit ces variables. */
 :root {
   color-scheme: light;
-  --bg: #f4f6fb;
-  --surface: rgb(255 255 255 / 0.82);
-  --surface-solid: #ffffff;
-  --raised: rgb(37 79 180 / 0.065);
-  --line: rgb(30 50 95 / 0.13);
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --raised: #f1f5f9;
+  --line: #e2e8f0;
+  --line-strong: #94a3b8;
   --text: #0f172a;
   --muted: #475569;
-  --accent: #1f56dc;
-  --accent-2: #0a6c80;
-  --warm: #8a5600;
-  --button: #1f56dc;
-  --button-hover: #1845b8;
-  --mesh-1: rgb(70 130 255 / 0.13);
-  --mesh-2: rgb(50 190 215 / 0.1);
-  --mesh-3: rgb(130 90 255 / 0.09);
-  --violet: #6b46e0;
-  --grid: rgb(31 62 135 / 0.13);
-  --shadow: 0 2px 4px rgb(15 23 42 / 0.04), 0 20px 40px -20px rgb(15 35 90 / 0.28);
-  /* Au repos : le clair s'appuie sur l'ombre, le sombre sur un filet de lumière en haut. */
-  --shadow-rest: 0 1px 2px rgb(15 23 42 / 0.05), 0 10px 24px -18px rgb(15 35 90 / 0.3);
-  --edge: rgb(255 255 255 / 0.9);
-  --fade: 14%;
-  --footer: #ebeff7;
-  --error: #b4232a;
-  --thumb: #f5a524;
-  --thumb-ink: #3d2600;
-  --device-1: #dbe7ff;
-  --device-2: #a9c5fa;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --on-accent: #ffffff;
+  --footer: #f1f5f9;
+  --error: #b42318;
+  --shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 12px 32px -16px rgb(15 23 42 / 0.18);
 }
 .dark {
   color-scheme: dark;
-  --bg: #080e1d;
-  --surface: rgb(21 33 62 / 0.62);
-  --surface-solid: #101a33;
-  --raised: rgb(110 160 255 / 0.09);
-  --line: rgb(148 178 240 / 0.16);
-  --text: #e9eefa;
-  --muted: #a6b3cd;
-  --accent: #6aa3ff;
-  --accent-2: #4fd6e6;
-  --warm: #f3b755;
-  --button: #2860e6;
-  --button-hover: #3a71f5;
-  --mesh-1: rgb(45 100 255 / 0.2);
-  --mesh-2: rgb(40 190 220 / 0.11);
-  --mesh-3: rgb(140 95 255 / 0.15);
-  --violet: #a58bff;
-  --grid: rgb(130 165 235 / 0.13);
-  --shadow: 0 24px 48px -24px rgb(0 0 0 / 0.85);
-  --shadow-rest: 0 12px 28px -22px rgb(0 0 0 / 0.8);
-  --edge: rgb(190 212 255 / 0.09);
-  --fade: 45%;
-  --footer: #0b1327;
-  --error: #ff9592;
-  --thumb: #2860e6;
-  --thumb-ink: #ffffff;
-  --device-1: #24478f;
-  --device-2: #122650;
+  --bg: #0b0f17;
+  --surface: #111827;
+  --raised: #1b2536;
+  --line: #263247;
+  --line-strong: #52637d;
+  --text: #f1f5f9;
+  --muted: #a8b5c8;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --on-accent: #0b0f17;
+  --footer: #0d121c;
+  --error: #fda29b;
+  --shadow: 0 16px 36px -18px rgb(0 0 0 / 0.7);
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
-  --color-solid: var(--surface-solid);
   --color-raised: var(--raised);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-ink: var(--text);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
-  --color-accent-2: var(--accent-2);
-  --color-warm: var(--warm);
-  --color-violet: var(--violet);
-  --color-button: var(--button);
-  --color-button-hover: var(--button-hover);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
   --color-footer: var(--footer);
   --color-error: var(--error);
   --font-sans: 'Archivo Variable', system-ui, sans-serif;
@@ -90,23 +58,23 @@
 
 @layer base {
   html { background: var(--bg); scrollbar-gutter: stable; scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent; -webkit-text-size-adjust: 100%; }
-  /* Les halos décoratifs ne doivent jamais élargir la page. `clip` ne casse pas les éléments collants. */
+  /* Rien ne doit élargir la page. `clip` ne casse pas les éléments collants. */
   #root { overflow-x: clip; }
   a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   body { background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.6; overflow-x: clip; }
   h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
   p { text-wrap: pretty; }
   button, summary { cursor: pointer; }
-  ::selection { background: var(--button); color: #fff; }
-  :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
   #main:focus { outline: none; }
 }
 
-/* Archivo élargi : le ton des titres, comme sur un plan technique. */
+/* Titres : Archivo serré, sans effet. */
 @utility display {
-  font-stretch: 118%;
-  font-weight: 680;
-  letter-spacing: -0.022em;
+  font-stretch: 103%;
+  font-weight: 620;
+  letter-spacing: -0.028em;
 }
 @utility wrap-page {
   width: 100%;
@@ -115,78 +83,27 @@
   padding-inline: clamp(1.15rem, 4vw, 2.5rem);
 }
 
-/* Carte : verre léger, bordure qui s'éclaire sous le curseur, élévation douce. */
+/* Carte : surface pleine et filet. Le survol renforce le filet, rien d'autre. */
 .card {
-  --glow: var(--accent);
   position: relative;
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 var(--edge), var(--shadow-rest);
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: box-shadow 0.2s;
 }
-.card.warm { --glow: var(--warm); }
-.card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), var(--glow), transparent 72%);
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  opacity: 0;
-  transition: opacity 0.3s;
-  pointer-events: none;
-}
-.card:focus-within::before { opacity: 1; }
 @media (hover: hover) {
-  .card:hover::before { opacity: 1; }
-  .card.lift:hover { transform: perspective(1000px) translateY(-4px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); box-shadow: inset 0 0 0 1px var(--line), var(--shadow); }
+  .card.lift:hover { box-shadow: inset 0 0 0 1px var(--line-strong), var(--shadow); }
 }
 
 /* Lien couvrant toute la carte, avec un seul arrêt au clavier. */
-.cover-link::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: 14px; }
+.cover-link::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: 10px; }
 .cover-link:focus-visible { outline: none; }
-.cover-link:focus-visible::after { outline: 2px solid var(--accent-2); outline-offset: 3px; }
-
-/* Fond : grille de points fixe et deux halos qui dérivent (transform uniquement). */
-.backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.backdrop .dots {
-  position: absolute; inset: 0;
-  background-image: radial-gradient(var(--grid) 1.1px, transparent 1.1px);
-  background-size: 26px 26px;
-  mask-image: linear-gradient(#000, transparent 85%);
-}
-.backdrop .halo { position: absolute; width: 75vmax; aspect-ratio: 1; will-change: transform; }
-.backdrop .halo.a { top: -38vmax; right: -18vmax; background: radial-gradient(closest-side, var(--mesh-1), transparent); animation: drift 34s ease-in-out infinite alternate; }
-.backdrop .halo.b { bottom: -42vmax; left: -26vmax; background: radial-gradient(closest-side, var(--mesh-2), transparent); animation: drift 42s ease-in-out infinite alternate-reverse; }
-.backdrop .halo.c { top: 30vh; left: 38vw; width: 48vmax; background: radial-gradient(closest-side, var(--mesh-3), transparent); animation: drift 38s ease-in-out infinite alternate; }
-@keyframes drift { to { transform: translate3d(-9vmax, 7vmax, 0) scale(1.14); } }
+.cover-link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .flow-line { stroke-dasharray: 5 6; animation: flow 1.4s linear infinite; }
 @keyframes flow { to { stroke-dashoffset: -22; } }
 .caret { animation: blink 1.1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-
-/* Portrait : bordure cyan → violet, léger assombrissement des bords pour fondre le gris, halo derrière. */
-.portrait-frame {
-  position: relative; overflow: hidden; border-radius: 16px; padding: 2px;
-  background: linear-gradient(145deg, var(--accent-2), var(--accent) 45%, var(--violet));
-  box-shadow: var(--shadow), 0 0 44px -10px color-mix(in srgb, var(--violet) 55%, transparent);
-}
-.portrait-frame::after {
-  content: ''; position: absolute; inset: 2px; border-radius: 14px; pointer-events: none;
-  background: linear-gradient(to top, color-mix(in srgb, var(--bg) var(--fade), transparent), transparent 26%);
-  box-shadow: inset 0 0 60px -14px color-mix(in srgb, var(--bg) calc(var(--fade) * 1.9), transparent);
-}
-.portrait-halo {
-  position: absolute; inset: -16%; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(closest-side at 32% 34%, color-mix(in srgb, var(--accent-2) 34%, transparent), transparent),
-    radial-gradient(closest-side at 68% 66%, color-mix(in srgb, var(--violet) 40%, transparent), transparent);
-  animation: breathe 7s ease-in-out infinite alternate;
-}
-@keyframes breathe { from { opacity: 0.65; } to { opacity: 1; transform: scale(1.04); } }
 
 /* Images d'un projet : bande à faire glisser sur téléphone, grille à partir de 640 px. */
 @media (width < 40rem) {
@@ -198,33 +115,22 @@
 /* Captures très larges (workflows n8n) : montrées en entier sur leur propre fond sombre. */
 .wide-shot { object-fit: contain; background: #151517; }
 
-/* Barre flottante en verre. Le flou est sur ::before : un filtre sur la barre piégerait les menus. */
-.navbar { position: relative; border-radius: 18px; }
+/* Barre flottante. Le flou est sur ::before : un filtre sur la barre piégerait les menus. */
+.navbar { position: relative; border-radius: 12px; }
 .navbar::before {
   content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
-  background: color-mix(in srgb, var(--surface-solid) 72%, transparent);
-  backdrop-filter: blur(18px) saturate(1.6);
-  box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 var(--edge), var(--shadow-rest);
-  transition: background 0.3s, box-shadow 0.3s;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: box-shadow 0.25s;
 }
-.navbar.is-scrolled::before {
-  background: color-mix(in srgb, var(--surface-solid) 88%, transparent);
-  box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 var(--edge), var(--shadow);
-}
-.cv-cta {
-  background: linear-gradient(110deg, var(--button), #5b3fd6);
-  box-shadow: 0 8px 22px -10px var(--button);
-  transition: box-shadow 0.25s, transform 0.25s;
-}
-.cv-cta:hover { box-shadow: 0 12px 28px -8px var(--button); transform: translateY(-1px); }
-.cv-cta.is-active { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+.navbar.is-scrolled::before { box-shadow: inset 0 0 0 1px var(--line), var(--shadow); }
 
 /* Changement de thème : fondu de toute la page en une fois (hooks/useTheme.ts). */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.32s; animation-timing-function: ease; }
 
-dialog::backdrop { background: rgb(3 7 17 / 0.96); }
+dialog::backdrop { background: rgb(11 15 23 / 0.96); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
-  .card.lift:hover { transform: none; }
 }

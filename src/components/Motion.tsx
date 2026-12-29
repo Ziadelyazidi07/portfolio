@@ -7,36 +7,13 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '0px 0px -8% 0px' }}
-      transition={{ duration: 0.55, delay, ease }}
+      transition={{ duration: 0.45, delay, ease }}
     >
       {children}
     </motion.div>
-  )
-}
-
-/** Titre révélé lettre par lettre ; les lecteurs d'écran reçoivent le texte entier. */
-export function LetterReveal({ text }: { text: string }) {
-  let n = 0
-  return (
-    <>
-      <span className="sr-only">{text}</span>
-      <span aria-hidden="true">
-        {text.split(' ').map((word, w) => (
-          <span key={w}>
-            {w > 0 && ' '}
-            <span className="inline-block whitespace-nowrap">
-              {[...word].map((letter, i) => (
-                <motion.span key={i} className="inline-block" initial={{ opacity: 0, y: '0.45em', rotate: 6 }} animate={{ opacity: 1, y: 0, rotate: 0 }}
-                  transition={{ duration: 0.55, delay: 0.1 + n++ * 0.035, ease }}>{letter}</motion.span>
-              ))}
-            </span>
-          </span>
-        ))}
-      </span>
-    </>
   )
 }
 
@@ -53,7 +30,7 @@ export function Counter({ value }: { value: number }) {
   }, [inView, reduced, value])
 
   return (
-    <span ref={ref}>
+    <span ref={ref} className="tabular-nums">
       <span aria-hidden="true">{(reduced ? value : shown).toLocaleString('fr-FR')}</span>
       <span className="sr-only">{value}</span>
     </span>
@@ -86,7 +63,7 @@ export function Typewriter({ phrases }: { phrases: string[] }) {
       <span className="sr-only">{phrases.join(' ')}</span>
       <span aria-hidden="true" className="text-accent">
         {phrase.slice(0, length)}
-        {!reduced && <span className="caret ml-0.5 inline-block h-[0.95em] w-[2px] translate-y-[0.14em] bg-accent-2" />}
+        {!reduced && <span className="caret ml-0.5 inline-block h-[0.95em] w-[2px] translate-y-[0.14em] bg-accent" />}
       </span>
     </>
   )

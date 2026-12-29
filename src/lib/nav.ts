@@ -23,5 +23,7 @@ export const moreNav: { label: string; items: NavChild[] } = {
 export const contactNav: NavItem = { to: '/contact', label: 'Contact' }
 export const cvNav: NavItem = { to: '/cv', label: 'CV' }
 
+export const securityNav: NavItem = { to: '/security', label: 'Sécurité & confidentialité' }
+
 /** Toutes les pages : pied de page et titres d'onglet. */
 export const navItems: NavItem[] = [...mainNav, ...moreNav.items, cvNav, contactNav]

@@ -3,10 +3,10 @@ import { ArrowRight, FileText } from 'lucide-react'
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
-const base = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-[15px] font-semibold transition-[background-color,box-shadow,transform] duration-200 active:scale-[0.98]'
+const base = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-[15px] font-semibold transition-[background-color,box-shadow] duration-200'
 export const buttonStyles = {
-  primary: `${base} bg-button text-white hover:bg-button-hover`,
-  secondary: `${base} bg-surface text-ink shadow-[inset_0_0_0_1px_var(--line)] hover:shadow-[inset_0_0_0_1.5px_var(--accent)]`,
+  primary: `${base} bg-accent text-on-accent hover:bg-accent-hover`,
+  secondary: `${base} bg-surface text-ink shadow-[inset_0_0_0_1px_var(--line)] hover:shadow-[inset_0_0_0_1px_var(--line-strong)]`,
 }
 
 export function ButtonLink({ variant = 'primary', className = '', ...props }: ComponentPropsWithoutRef<typeof Link> & { variant?: keyof typeof buttonStyles }) {
@@ -14,7 +14,7 @@ export function ButtonLink({ variant = 'primary', className = '', ...props }: Co
 }
 
 export function CvButton({ className }: { className?: string }) {
-  return <ButtonLink to="/cv" variant="secondary" className={className}><FileText size={18} aria-hidden /> Voir mon CV</ButtonLink>
+  return <ButtonLink to="/cv" variant="secondary" className={className}><FileText size={20} aria-hidden /> Voir mon CV</ButtonLink>
 }
 
 export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
@@ -39,7 +39,7 @@ export function TextLink({ to, children }: { to: string; children: ReactNode }) 
   return (
     <Link to={to} className="group inline-flex min-h-11 items-center gap-1.5 font-semibold text-accent underline-offset-4 hover:underline">
       {children}
-      <ArrowRight size={17} aria-hidden className="transition-transform group-hover:translate-x-1" />
+      <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-1" />
     </Link>
   )
 }
@@ -53,9 +53,9 @@ export function Filters<T extends string>({ options, active, onChange, counts, l
         const on = active === o.id
         return (
           <button key={o.id} type="button" aria-pressed={on} onClick={() => onChange(o.id)}
-            className={`relative min-h-11 rounded-lg px-3.5 text-[15px] sm:px-4 font-medium transition-colors ${on ? 'text-white' : 'text-muted shadow-[inset_0_0_0_1px_var(--line)] hover:text-ink'}`}>
-            {on && <motion.span layoutId={`filter-${label}`} className="absolute inset-0 rounded-lg bg-button" transition={{ type: 'spring', bounce: 0.15, duration: 0.45 }} />}
-            <span className="relative">{o.label} <span className="font-mono text-[13px]">{counts[o.id] ?? 0}</span></span>
+            className={`relative min-h-11 rounded-lg px-3.5 text-[15px] sm:px-4 font-medium transition-colors ${on ? 'text-on-accent' : 'text-muted shadow-[inset_0_0_0_1px_var(--line)] hover:text-ink'}`}>
+            {on && <motion.span layoutId={`filter-${label}`} className="absolute inset-0 rounded-lg bg-accent" transition={{ type: 'spring', bounce: 0.15, duration: 0.45 }} />}
+            <span className="relative">{o.label} <span className="font-mono text-[13px] tabular-nums">{counts[o.id] ?? 0}</span></span>
           </button>
         )
       })}
