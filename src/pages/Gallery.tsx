@@ -88,7 +88,7 @@ export default function Gallery() {
                     <button type="button" onClick={() => setOpen(slides.indexOf(t.slide!))} aria-label={`Agrandir : ${t.title}`} onPointerMove={trackPointer}
                       className="group card lift block w-full overflow-hidden" style={{ aspectRatio: t.ratio }}>
                       <img src={t.slide.src} width={t.slide.width} height={t.slide.height} alt="" loading="lazy" className="h-full w-full object-cover" />
-                      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 bg-linear-to-t from-[#050a18]/90 to-transparent px-5 pt-12 pb-4 text-left font-semibold text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">{t.title}</span>
+                      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 bg-linear-to-t from-[#050a18]/90 to-transparent px-4 pt-12 pb-3 text-left text-[15px] leading-snug font-semibold text-white opacity-0 sm:px-5 sm:pb-4 [@media(hover:none)]:opacity-100 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">{t.title}</span>
                     </button>
                   ) : (
                     <figure className="card overflow-hidden">

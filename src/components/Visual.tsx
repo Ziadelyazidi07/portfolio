@@ -93,7 +93,7 @@ export function Cover({ photos, alt, imageKey, motif, icon, warm, eager }: {
   const phones = photos.filter((p) => p.height > p.width * 1.7).slice(0, 3)
   if (photos[0].height > photos[0].width * 1.7 && phones.length === 3) {
     return (
-      <div className="flex h-full w-full justify-center gap-[4%] overflow-hidden px-[7%] pt-[6%]" style={{ background: 'linear-gradient(150deg, #cfe0ff, #8fb4f8)' }}>
+      <div className="flex h-full w-full justify-center gap-[4%] overflow-hidden px-[7%] pt-[6%]" style={{ background: 'linear-gradient(150deg, var(--device-1), var(--device-2))' }}>
         {phones.map((p, i) => (
           <img key={p.src} src={p.src} width={p.width} height={p.height} loading={loading} alt={i ? '' : alt}
             className={`h-fit w-[27%] max-w-44 rounded-[9%/4.500%] ${i === 1 ? '' : 'mt-[7%]'}`} />

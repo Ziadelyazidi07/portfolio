@@ -156,7 +156,7 @@ export function Navbar() {
     <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5">
       <div data-navbar className={`navbar mx-auto max-w-[76rem] ${scrolled ? 'is-scrolled' : ''}`}>
         <nav aria-label="Navigation principale" className="flex h-15 items-center justify-between gap-3 pr-2 pl-4 sm:pl-6">
-          <NavLink to="/" className="display text-lg whitespace-nowrap">{profile.firstName} <span className="text-accent">{profile.lastName}</span></NavLink>
+          <NavLink to="/" className="display flex min-h-11 items-center gap-[0.3em] text-lg whitespace-nowrap">{profile.firstName} <span className="text-accent">{profile.lastName}</span></NavLink>
           <ul className="hidden items-center lg:flex">
             {mainNav.map((n) => <BarLink key={n.to} {...n} />)}
             <MoreMenu pathname={pathname} />

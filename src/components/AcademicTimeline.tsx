@@ -14,15 +14,15 @@ export function AcademicTimeline() {
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28 })
 
   return (
-    <ol ref={track} className="relative space-y-8 pl-8 sm:pl-12">
+    <ol ref={track} className="relative space-y-8 pl-7 sm:pl-12">
       <li aria-hidden="true" className="absolute inset-y-0 left-1.5 w-px bg-line sm:left-3">
         <motion.div className="h-full w-full origin-top bg-linear-to-b from-accent-2 via-accent to-violet" style={{ scaleY: progress }} />
       </li>
       {education.map((s, i) => (
         <li key={s.title} className="relative">
           <motion.span aria-hidden="true" initial={{ scale: 0, rotate: 0 }} whileInView={{ scale: 1, rotate: 45 }} viewport={{ once: true }} transition={{ type: 'spring', bounce: 0.4, delay: 0.1 }}
-            className={`absolute top-8 -left-8 ml-[1.5px] h-2.5 w-2.5 shadow-[0_0_0_5px_var(--bg)] sm:-left-12 sm:ml-[7.5px] ${i === 0 ? 'bg-accent' : 'bg-violet'}`} />
-          <Reveal className="card p-6 sm:p-8">
+            className={`absolute top-8 -left-7 ml-[1.5px] h-2.5 w-2.5 shadow-[0_0_0_5px_var(--bg)] sm:-left-12 sm:ml-[7.5px] ${i === 0 ? 'bg-accent' : 'bg-violet'}`} />
+          <Reveal className="card p-5 sm:p-8">
             <p className="font-mono text-sm text-accent">{s.period}</p>
             <h3 className={`mt-1.5 font-bold ${i === 0 ? 'text-2xl sm:text-[1.75rem]' : 'text-xl'}`}>{s.title}</h3>
             <p className="mt-1.5 text-muted">{s.place}</p>
@@ -44,11 +44,11 @@ export function AcademicTimeline() {
                 {s.projects && (
                   <div>
                     <h4 className={heading}>Projets académiques</h4>
-                    <ul className="space-y-3">
+                    <ul className="-mt-2 space-y-1">
                       {s.projects.map((x) => (
                         <li key={x.slug}>
-                          <Link to={`/projects/${x.slug}`} className="font-semibold text-accent underline-offset-4 hover:underline">{x.label}</Link>
-                          <span className="block text-muted">{x.detail}</span>
+                          <Link to={`/projects/${x.slug}`} className="inline-flex min-h-11 min-w-11 items-center font-semibold text-accent underline-offset-4 hover:underline">{x.label}</Link>
+                          <span className="-mt-1.5 block text-muted">{x.detail}</span>
                         </li>
                       ))}
                     </ul>

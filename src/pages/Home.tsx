@@ -26,20 +26,20 @@ export default function Home() {
 
   return (
     <>
-      <section className="wrap-page grid items-center gap-14 pt-12 pb-16 lg:min-h-[calc(100dvh-13rem)] lg:grid-cols-[1.55fr_1fr] lg:gap-20 lg:pt-10">
+      <section className="wrap-page grid items-center gap-12 pt-10 pb-14 sm:gap-14 sm:pt-12 sm:pb-16 lg:min-h-[calc(100dvh-13rem)] lg:grid-cols-[1.55fr_1fr] lg:gap-20 lg:pt-10">
         <div>
           <h1>
-            <span className="display block text-[clamp(2.75rem,8.2vw,5.6rem)] leading-[0.98]"><LetterReveal text={`${profile.firstName} ${profile.lastName}`} /></span>
+            <span className="display block text-[clamp(2.6rem,11.5vw,3.6rem)] sm:text-[clamp(3.6rem,8.2vw,5.6rem)] leading-[0.98]"><LetterReveal text={`${profile.firstName} ${profile.lastName}`} /></span>
             <motion.span {...rise(0.05)} className="mt-4 block text-lg font-medium text-muted sm:text-xl">{profile.title}</motion.span>
           </h1>
           <motion.p {...rise(0.08)} className="mt-6 min-h-[2.7em] text-[clamp(1.3rem,2.7vw,1.85rem)] leading-snug font-semibold sm:min-h-[1.4em]">
             {profile.typewriterPrefix} <Typewriter phrases={profile.typewriter} />
           </motion.p>
-          <motion.p {...rise(0.16)} className="mt-4 max-w-xl text-lg text-muted">{profile.summary}</motion.p>
-          <motion.div {...rise(0.24)} className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink to="/projects">Voir mes projets <ArrowRight size={18} aria-hidden /></ButtonLink>
-            <CvButton />
-            <ButtonLink to="/contact" variant="secondary">Me contacter</ButtonLink>
+          <motion.p {...rise(0.16)} className="mt-4 max-w-xl text-[17px] text-muted sm:text-lg">{profile.summary}</motion.p>
+          <motion.div {...rise(0.24)} className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+            <ButtonLink to="/projects" className="max-sm:col-span-2 max-sm:min-h-12">Voir mes projets <ArrowRight size={18} aria-hidden /></ButtonLink>
+            <CvButton className="max-sm:min-h-12 max-sm:px-2" />
+            <ButtonLink to="/contact" variant="secondary" className="max-sm:min-h-12 max-sm:px-2">Me contacter</ButtonLink>
           </motion.div>
           <motion.p {...rise(0.32)} className="mt-6 font-medium text-accent-2">{availability.short}</motion.p>
         </div>
@@ -59,7 +59,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="wrap-page pt-20">
+      <section className="wrap-page pt-16 sm:pt-20">
         <SectionTitle title="Projets à découvrir" to="/projects" linkLabel="Tous les projets" />
         <div className="grid gap-6 md:grid-cols-2">
           {featured.map((p, i) => (
@@ -70,7 +70,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap-page pt-24">
+      <section className="wrap-page pt-18 sm:pt-24">
         <SectionTitle title="Ma formation" to="/about" linkLabel="Mon parcours complet" />
         <ol className="grid gap-8 md:grid-cols-[1.5fr_1fr_1fr] md:gap-0">
           {education.map((s, i) => (
@@ -87,7 +87,7 @@ export default function Home() {
         </ol>
       </section>
 
-      <section className="wrap-page pt-24">
+      <section className="wrap-page pt-18 sm:pt-24">
         <SectionTitle title="Mes certifications" to="/certifications" linkLabel="Tout voir" />
         <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
           {certPreview.map((c, i) => (
@@ -101,12 +101,12 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="wrap-page pt-24">
+      <section className="wrap-page pt-18 sm:pt-24">
         <SectionTitle title="Mon CV" to="/cv" linkLabel="Ouvrir la visionneuse" />
         <div className="grid gap-6 sm:grid-cols-2">
           {cvVersions.map((v, i) => (
             <Reveal key={v.id} delay={i * 0.08}>
-              <Card lift className="flex h-full items-center gap-5 p-6">
+              <Card lift className="flex h-full items-center gap-4 p-5 sm:gap-5 sm:p-6">
                 <FileText size={34} strokeWidth={1.4} aria-hidden className="shrink-0 text-accent" />
                 <div className="flex-1">
                   <h3 className="text-xl font-bold"><Link to={`/cv?version=${v.id}`} className="cover-link">{v.label}</Link></h3>
@@ -119,14 +119,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap-page pt-24">
+      <section className="wrap-page pt-18 sm:pt-24">
         <SectionTitle title="Engagé hors du code" to="/leadership" linkLabel="Mes engagements" />
         <div className="grid gap-6 md:grid-cols-3">
           {community.map((e, i) => (
             <Reveal key={e.organisation} delay={i * 0.08}>
               <Card warm lift className="flex h-full flex-col overflow-hidden">
                 <div className="aspect-[16/10]"><Cover photos={photosFor(e.imageKey)} alt={e.organisation} imageKey={e.imageKey} motif={e.motif} icon={e.icon} warm /></div>
-                <div className="p-6">
+                <div className="p-5 sm:p-6">
                   <h3 className="text-xl font-bold"><Link to="/leadership" className="cover-link">{e.organisation}</Link></h3>
                   <p className="mt-1.5 text-warm">{e.role}</p>
                   {e.period && <p className="mt-1 text-sm text-muted">{e.period}</p>}

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Check } from 'lucide-react'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Project } from '../data/portfolioData'
 import { ArchitectureDiagram } from './ArchitectureDiagram'
 import { Reveal } from './Motion'
@@ -16,6 +16,7 @@ const sections = [
 /** Sommaire collant. Des boutons plutôt que des ancres : le # de l'URL sert déjà au routeur. */
 function Summary() {
   const [active, setActive] = useState(sections[0].id)
+  const list = useRef<HTMLUListElement>(null)
   useEffect(() => {
     const update = () => {
       const passed = sections.filter((s) => (document.getElementById(s.id)?.getBoundingClientRect().top ?? Infinity) < 220)
@@ -25,6 +26,12 @@ function Summary() {
     window.addEventListener('scroll', update, { passive: true })
     return () => window.removeEventListener('scroll', update)
   }, [])
+  // Sur téléphone, l'onglet actif reste visible dans la barre.
+  useEffect(() => {
+    const ul = list.current
+    const tab = ul?.querySelector<HTMLElement>('[aria-current]')
+    if (ul && tab) ul.scrollTo({ left: tab.offsetLeft - (ul.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' })
+  }, [active])
   function go(id: string) {
     const target = document.getElementById(id)
     target?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
@@ -32,7 +39,7 @@ function Summary() {
   }
   return (
     <nav aria-label="Sommaire de l’étude de cas" className="sticky top-20 z-30 -mx-3 mt-12 border-b border-line bg-bg/90 px-3 backdrop-blur-lg">
-      <ul className="flex gap-1 overflow-x-auto [scrollbar-width:none]">
+      <ul ref={list} className="relative flex gap-1 overflow-x-auto [scrollbar-width:none]">
         {sections.map((s) => {
           const on = s.id === active
           return (
@@ -52,7 +59,7 @@ function Summary() {
 function Section({ index, children }: { index: number; children: ReactNode }) {
   const { id, title } = sections[index]
   return (
-    <section id={id} tabIndex={-1} aria-labelledby={`${id}-titre`} className="scroll-mt-40 pt-16 outline-none">
+    <section id={id} tabIndex={-1} aria-labelledby={`${id}-titre`} className="scroll-mt-36 pt-14 sm:scroll-mt-40 sm:pt-16 outline-none">
       <h2 id={`${id}-titre`} className="display mb-7 text-[clamp(1.5rem,3vw,2.1rem)]">{title}</h2>
       {children}
     </section>
@@ -109,7 +116,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
         {p.schemas?.map((s) => (
           <Reveal key={s.file} className="mt-14">
             <figure>
-              <a href={`${import.meta.env.BASE_URL}images/${s.file}`} target="_blank" rel="noreferrer" aria-label="Ouvrir le schéma en grand" className="card lift block overflow-hidden bg-[#0a1228] p-3 sm:p-5">
+              <a href={`${import.meta.env.BASE_URL}images/${s.file}`} target="_blank" rel="noreferrer" aria-label="Ouvrir le schéma en grand" className="card lift block overflow-hidden bg-[#0a1228]! p-3 sm:p-5">
                 <img src={`${import.meta.env.BASE_URL}images/${s.file}`} alt={s.caption} loading="lazy" className="mx-auto max-h-[56rem] w-full object-contain" />
               </a>
               <figcaption className="mt-3 text-sm text-muted">{s.caption} Cliquez pour l’agrandir.</figcaption>
@@ -122,7 +129,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
         <ul className={`grid gap-5 ${p.challenges.length > 2 ? 'lg:grid-cols-3' : 'md:grid-cols-2'}`}>
           {p.challenges.map((c, i) => (
             <li key={c.problem}>
-              <Reveal delay={i * 0.08} className="card flex h-full flex-col p-6">
+              <Reveal delay={i * 0.08} className="card flex h-full flex-col p-5 sm:p-6">
                 <h3 className="text-lg leading-snug font-bold">{c.problem}</h3>
                 <p className="mt-4 border-t border-line pt-4 text-muted"><span className="font-semibold text-accent-2">Solution : </span>{c.solution}</p>
               </Reveal>

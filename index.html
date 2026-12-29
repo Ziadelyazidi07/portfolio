@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ziad El Yazidi, élève-ingénieur Informatique & Gestion</title>
     <meta name="description" content="Portfolio de Ziad El Yazidi, élève-ingénieur d'État en Informatique & Gestion à l'EHEIM Oujda. Full-stack, mobile, BI et IA. En recherche d'un stage PFE de 6 mois à partir de février 2027." />
-    <meta name="theme-color" content="#070d1c" />
+    <meta name="theme-color" content="#080e1d" />
+    <meta name="color-scheme" content="dark light" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:title" content="Ziad El Yazidi, élève-ingénieur Informatique & Gestion" />
@@ -13,9 +14,17 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
       try {
-        if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark')
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.classList.remove('dark')
+          document.querySelector('meta[name=theme-color]').content = '#f4f6fb'
+        }
       } catch {}
     </script>
+    <!-- Bon fond dès la première image, avant le chargement du CSS (mêmes valeurs que --bg). -->
+    <style>
+      html { background: #f4f6fb; color-scheme: light; }
+      html.dark { background: #080e1d; color-scheme: dark; }
+    </style>
   </head>
   <body>
     <div id="root"></div>

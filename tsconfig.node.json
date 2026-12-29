@@ -9,8 +9,7 @@
     "noUnusedLocals": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "allowImportingTsExtensions": true,
-    "tsBuildInfoFile": "./node_modules/.tmp/node.tsbuildinfo"
+    "allowImportingTsExtensions": true
   },
   "include": ["vite.config.ts", "plugins"]
 }

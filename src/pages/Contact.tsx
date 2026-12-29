@@ -68,8 +68,8 @@ export default function Contact() {
         <label htmlFor={name} className="mb-1.5 block font-medium">{label}</label>
         <Tag id={name} name={name} {...props} value={values[name]} required aria-invalid={!!errors[name]} aria-describedby={errors[name] ? `${name}-error` : undefined}
           onChange={(e) => { setValues({ ...values, [name]: e.target.value }); if (errors[name]) setErrors({ ...errors, [name]: undefined }) }}
-          className={`w-full rounded-lg bg-solid px-4 py-3 text-base shadow-[inset_0_0_0_1px_var(--line)] transition-shadow focus:shadow-[inset_0_0_0_2px_var(--accent)] focus:outline-none ${errors[name] ? 'shadow-[inset_0_0_0_1.5px_#e5484d]' : ''}`} />
-        {errors[name] && <p id={`${name}-error`} className="mt-1.5 text-[15px] text-[#c62a2f] dark:text-[#ff9592]">{errors[name]}</p>}
+          className={`w-full rounded-lg bg-solid px-4 py-3 text-base shadow-[inset_0_0_0_1px_var(--line)] transition-shadow focus:shadow-[inset_0_0_0_2px_var(--accent)] focus:outline-none ${errors[name] ? 'shadow-[inset_0_0_0_1.5px_var(--error)]' : ''}`} />
+        {errors[name] && <p id={`${name}-error`} className="mt-1.5 text-[15px] text-error">{errors[name]}</p>}
       </div>
     )
   }
@@ -81,12 +81,12 @@ export default function Contact() {
       <PageHeader title="Travaillons ensemble">Un stage, un projet ou une question : écrivez-moi.</PageHeader>
       <div className="wrap-page">
         <Reveal>
-          <section aria-label="Disponibilité" className="card overflow-hidden p-6 sm:p-9" style={{ background: 'linear-gradient(110deg, color-mix(in srgb, var(--accent) 20%, var(--surface-solid)), var(--surface-solid))' }}>
+          <section aria-label="Disponibilité" className="card overflow-hidden p-5 sm:p-9" style={{ background: 'linear-gradient(110deg, color-mix(in srgb, var(--accent) 20%, var(--surface-solid)), var(--surface-solid))' }}>
             <h2 className="display max-w-3xl text-[clamp(1.4rem,3vw,2.1rem)]">{availability.full}</h2>
             <p className="mt-4 font-mono text-sm text-accent-2">{availability.domains.join(' · ')}</p>
           </section>
         </Reveal>
-        <div className="mt-14 grid gap-14 lg:grid-cols-[1.4fr_1fr]">
+        <div className="mt-12 grid gap-12 sm:mt-14 sm:gap-14 lg:grid-cols-[1.4fr_1fr]">
           <form onSubmit={submit} noValidate className="space-y-5">
             <h2 className="display text-2xl">Écrire un message</h2>
             <div className="grid gap-5 sm:grid-cols-2">
@@ -95,7 +95,7 @@ export default function Contact() {
             </div>
             {field('subject', 'Objet', {})}
             {field('message', 'Message', { rows: 6 })}
-            <button type="submit" disabled={status === 'sending'} className={`${buttonStyles.primary} disabled:opacity-60`}>
+            <button type="submit" disabled={status === 'sending'} className={`${buttonStyles.primary} max-sm:min-h-12 max-sm:w-full disabled:opacity-60`}>
               <Send size={17} aria-hidden /> {status === 'sending' ? 'Envoi en cours…' : direct ? 'Envoyer le message' : 'Préparer l’e-mail'}
             </button>
             {!direct && status === 'idle' && <p className="text-[15px] text-muted">Votre messagerie s’ouvrira avec le message prêt à envoyer.</p>}

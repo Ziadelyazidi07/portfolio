@@ -5,9 +5,9 @@ import { navItems } from '../lib/nav'
 import { GithubIcon, LinkedinIcon } from './BrandIcons'
 
 export function Footer() {
-  const link = 'inline-flex min-h-9 items-center gap-2.5 text-muted transition-colors hover:text-ink'
+  const link = 'inline-flex min-h-11 min-w-11 items-center gap-2.5 text-muted transition-colors hover:text-ink'
   return (
-    <footer className="mt-24 border-t border-line bg-surface">
+    <footer className="mt-20 border-t border-line bg-footer sm:mt-24">
       <div className="wrap-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
         <div>
           <p className="display text-xl">{profile.firstName} {profile.lastName}</p>

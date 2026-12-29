@@ -11,7 +11,7 @@ export function ProjectCard({ project: p, wide }: { project: Project; wide?: boo
       <div className={`aspect-[16/10] overflow-hidden ${wide ? 'lg:aspect-auto lg:min-h-88' : ''}`}>
         <Cover photos={photosFor(p.imageKey)} alt={`Aperçu de ${p.shortTitle ?? p.title}`} imageKey={p.imageKey} motif={p.motif} icon={p.icon} />
       </div>
-      <div className={`flex flex-1 flex-col p-6 ${wide ? 'lg:justify-center lg:p-9' : ''}`}>
+      <div className={`flex flex-1 flex-col p-5 sm:p-6 ${wide ? 'lg:justify-center lg:p-9' : ''}`}>
         <h3 className={`font-bold [overflow-wrap:anywhere] ${p.title.length > 40 ? 'text-lg' : wide ? 'text-2xl lg:text-3xl' : 'text-xl'}`}>
           <Link to={`/projects/${p.slug}`} className="cover-link">{p.title}</Link>
         </h3>

@@ -28,7 +28,7 @@ function SkillExplorer() {
           )
         })}
       </div>
-      <div className="min-h-88 p-6 sm:p-8">
+      <div className="min-h-88 p-5 sm:p-8">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div key={group} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2, ease }}>
             <h3 className="text-xl font-bold">{current.label}</h3>
@@ -40,11 +40,11 @@ function SkillExplorer() {
                   <li key={item}>
                     {count ? (
                       <button type="button" aria-pressed={picked === item} onClick={() => setPicked(picked === item ? null : item)}
-                        className={`min-h-10 rounded-md px-3 font-mono text-sm transition-colors ${picked === item ? 'bg-button text-white' : 'bg-raised hover:text-accent'}`}>
+                        className={`min-h-11 rounded-md px-3 font-mono text-sm transition-colors ${picked === item ? 'bg-button text-white' : 'bg-raised hover:text-accent'}`}>
                         {item}
                       </button>
                     ) : (
-                      <span className="inline-flex min-h-10 items-center rounded-md px-3 font-mono text-sm text-muted shadow-[inset_0_0_0_1px_var(--line)]">{item}</span>
+                      <span className="inline-flex min-h-11 items-center rounded-md px-3 font-mono text-sm text-muted shadow-[inset_0_0_0_1px_var(--line)]">{item}</span>
                     )}
                   </li>
                 )
@@ -57,7 +57,7 @@ function SkillExplorer() {
             <p className="text-muted">{picked ? `J’ai utilisé ${picked} dans` : 'Appliqué dans'}</p>
             <ul className="mt-1 flex flex-wrap gap-x-5">
               {related.map((p) => (
-                <li key={p.slug}><Link to={`/projects/${p.slug}`} className="inline-flex min-h-10 items-center font-semibold text-accent underline-offset-4 hover:underline">{p.shortTitle ?? p.title}</Link></li>
+                <li key={p.slug}><Link to={`/projects/${p.slug}`} className="inline-flex min-h-11 items-center font-semibold text-accent underline-offset-4 hover:underline">{p.shortTitle ?? p.title}</Link></li>
               ))}
             </ul>
           </div>
@@ -96,15 +96,15 @@ export default function About() {
     <>
       <PageHeader title="Entre code et gestion" />
       <div className="wrap-page">
-        <div className="grid items-center gap-14 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
-          <div className="max-w-3xl space-y-5 text-lg">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
+          <div className="max-w-3xl space-y-5 text-[17px] sm:text-lg">
             {about.intro.map((p) => <p key={p}>{p}</p>)}
-            <div className="pt-2"><CvButton /></div>
+            <div className="pt-2"><CvButton className="max-sm:w-full" /></div>
           </div>
           <div className="px-5"><Portrait className="mx-auto w-full max-w-xs lg:max-w-none" /></div>
         </div>
 
-        <section className="mt-20 border-y border-line py-14">
+        <section className="mt-16 border-y border-line py-11 sm:mt-20 sm:py-14">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
             <Reveal>
               <h2 className="text-lg font-semibold text-accent">{about.vision.title}</h2>
@@ -121,14 +121,14 @@ export default function About() {
           </div>
         </section>
 
-        <section className="mt-20">
+        <section className="mt-16 sm:mt-20">
           <SectionTitle title="Mon parcours scolaire" />
           <AcademicTimeline />
         </section>
 
-        <div className="mt-24"><Track title="Expérience" items={experience} /></div>
+        <div className="mt-18 sm:mt-24"><Track title="Expérience" items={experience} /></div>
 
-        <section className="mt-24">
+        <section className="mt-18 sm:mt-24">
           <SectionTitle title="Ma stack technique" />
           <p className="-mt-4 mb-7 text-muted">Choisissez une technologie pour voir les projets où je l’ai utilisée.</p>
           <SkillExplorer />

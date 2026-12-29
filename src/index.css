@@ -8,34 +8,44 @@
 /* Deux accents porteurs de sens : le bleu pour l'ingénierie, l'ambre pour l'associatif. */
 :root {
   color-scheme: light;
-  --bg: #f2f5fc;
-  --surface: rgb(255 255 255 / 0.78);
+  --bg: #f4f6fb;
+  --surface: rgb(255 255 255 / 0.82);
   --surface-solid: #ffffff;
-  --raised: rgb(31 86 220 / 0.07);
-  --line: rgb(31 62 135 / 0.17);
-  --text: #0c1730;
-  --muted: #4b5a7a;
+  --raised: rgb(37 79 180 / 0.065);
+  --line: rgb(30 50 95 / 0.13);
+  --text: #0f172a;
+  --muted: #475569;
   --accent: #1f56dc;
   --accent-2: #0a6c80;
   --warm: #8a5600;
   --button: #1f56dc;
   --button-hover: #1845b8;
-  --mesh-1: rgb(70 130 255 / 0.16);
-  --mesh-2: rgb(50 190 215 / 0.13);
-  --mesh-3: rgb(130 90 255 / 0.12);
+  --mesh-1: rgb(70 130 255 / 0.13);
+  --mesh-2: rgb(50 190 215 / 0.1);
+  --mesh-3: rgb(130 90 255 / 0.09);
   --violet: #6b46e0;
   --grid: rgb(31 62 135 / 0.13);
-  --shadow: 0 18px 40px -24px rgb(20 45 110 / 0.35);
+  --shadow: 0 2px 4px rgb(15 23 42 / 0.04), 0 20px 40px -20px rgb(15 35 90 / 0.28);
+  /* Au repos : le clair s'appuie sur l'ombre, le sombre sur un filet de lumière en haut. */
+  --shadow-rest: 0 1px 2px rgb(15 23 42 / 0.05), 0 10px 24px -18px rgb(15 35 90 / 0.3);
+  --edge: rgb(255 255 255 / 0.9);
+  --fade: 14%;
+  --footer: #ebeff7;
+  --error: #b4232a;
+  --thumb: #f5a524;
+  --thumb-ink: #3d2600;
+  --device-1: #dbe7ff;
+  --device-2: #a9c5fa;
 }
 .dark {
   color-scheme: dark;
-  --bg: #070d1c;
-  --surface: rgb(19 31 60 / 0.6);
-  --surface-solid: #0e1830;
+  --bg: #080e1d;
+  --surface: rgb(21 33 62 / 0.62);
+  --surface-solid: #101a33;
   --raised: rgb(110 160 255 / 0.09);
-  --line: rgb(130 165 235 / 0.17);
-  --text: #e8eefc;
-  --muted: #9dabc9;
+  --line: rgb(148 178 240 / 0.16);
+  --text: #e9eefa;
+  --muted: #a6b3cd;
   --accent: #6aa3ff;
   --accent-2: #4fd6e6;
   --warm: #f3b755;
@@ -46,7 +56,16 @@
   --mesh-3: rgb(140 95 255 / 0.15);
   --violet: #a58bff;
   --grid: rgb(130 165 235 / 0.13);
-  --shadow: 0 22px 44px -26px rgb(0 0 0 / 0.85);
+  --shadow: 0 24px 48px -24px rgb(0 0 0 / 0.85);
+  --shadow-rest: 0 12px 28px -22px rgb(0 0 0 / 0.8);
+  --edge: rgb(190 212 255 / 0.09);
+  --fade: 45%;
+  --footer: #0b1327;
+  --error: #ff9592;
+  --thumb: #2860e6;
+  --thumb-ink: #ffffff;
+  --device-1: #24478f;
+  --device-2: #122650;
 }
 
 @theme inline {
@@ -63,12 +82,17 @@
   --color-violet: var(--violet);
   --color-button: var(--button);
   --color-button-hover: var(--button-hover);
+  --color-footer: var(--footer);
+  --color-error: var(--error);
   --font-sans: 'Archivo Variable', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 @layer base {
-  html { scrollbar-gutter: stable; scrollbar-color: var(--line) transparent; }
+  html { background: var(--bg); scrollbar-gutter: stable; scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent; -webkit-text-size-adjust: 100%; }
+  /* Les halos décoratifs ne doivent jamais élargir la page. `clip` ne casse pas les éléments collants. */
+  #root { overflow-x: clip; }
+  a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   body { background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.6; overflow-x: clip; }
   h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
   p { text-wrap: pretty; }
@@ -97,7 +121,7 @@
   position: relative;
   border-radius: 14px;
   background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line);
+  box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 var(--edge), var(--shadow-rest);
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s;
 }
 .card.warm { --glow: var(--warm); }
@@ -152,8 +176,8 @@
 }
 .portrait-frame::after {
   content: ''; position: absolute; inset: 2px; border-radius: 14px; pointer-events: none;
-  background: linear-gradient(to top, color-mix(in srgb, var(--bg) 45%, transparent), transparent 26%);
-  box-shadow: inset 0 0 60px -14px color-mix(in srgb, var(--bg) 85%, transparent);
+  background: linear-gradient(to top, color-mix(in srgb, var(--bg) var(--fade), transparent), transparent 26%);
+  box-shadow: inset 0 0 60px -14px color-mix(in srgb, var(--bg) calc(var(--fade) * 1.9), transparent);
 }
 .portrait-halo {
   position: absolute; inset: -16%; z-index: -1; pointer-events: none;
@@ -164,6 +188,13 @@
 }
 @keyframes breathe { from { opacity: 0.65; } to { opacity: 1; transform: scale(1.04); } }
 
+/* Images d'un projet : bande à faire glisser sur téléphone, grille à partir de 640 px. */
+@media (width < 40rem) {
+  .shots { display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%); scroll-padding-inline: calc(50vw - 50%); padding-block: 2px 14px; }
+  .shots > li { flex: 0 0 86%; scroll-snap-align: start; }
+  .shots > .phone { flex-basis: 46%; }
+}
+
 /* Captures très larges (workflows n8n) : montrées en entier sur leur propre fond sombre. */
 .wide-shot { object-fit: contain; background: #151517; }
 
@@ -171,14 +202,14 @@
 .navbar { position: relative; border-radius: 18px; }
 .navbar::before {
   content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
-  background: color-mix(in srgb, var(--surface-solid) 62%, transparent);
+  background: color-mix(in srgb, var(--surface-solid) 72%, transparent);
   backdrop-filter: blur(18px) saturate(1.6);
-  box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 var(--edge), var(--shadow-rest);
   transition: background 0.3s, box-shadow 0.3s;
 }
 .navbar.is-scrolled::before {
-  background: color-mix(in srgb, var(--surface-solid) 84%, transparent);
-  box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 rgb(255 255 255 / 0.12), var(--shadow);
+  background: color-mix(in srgb, var(--surface-solid) 88%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 var(--edge), var(--shadow);
 }
 .cv-cta {
   background: linear-gradient(110deg, var(--button), #5b3fd6);
@@ -188,7 +219,10 @@
 .cv-cta:hover { box-shadow: 0 12px 28px -8px var(--button); transform: translateY(-1px); }
 .cv-cta.is-active { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
 
-dialog::backdrop { background: rgb(3 7 17 / 0.9); }
+/* Changement de thème : fondu de toute la page en une fois (hooks/useTheme.ts). */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.32s; animation-timing-function: ease; }
+
+dialog::backdrop { background: rgb(3 7 17 / 0.96); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }

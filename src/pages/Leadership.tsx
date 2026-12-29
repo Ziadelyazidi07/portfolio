@@ -21,7 +21,7 @@ export default function Leadership() {
       <PageHeader title="Vie associative & leadership">Du BDE au Rotary, j’ai appris à réunir des gens autour d’un projet, à tenir un calendrier et à passer le relais.</PageHeader>
       <div className="wrap-page">
         <h2 className="sr-only">Mes engagements</h2>
-        <ol ref={track} className="relative space-y-10 pl-8 sm:pl-12">
+        <ol ref={track} className="relative space-y-10 pl-7 sm:pl-12">
           <li aria-hidden="true" className="absolute inset-y-0 left-1.5 w-px bg-line sm:left-3">
             <motion.div className="h-full w-full origin-top bg-warm" style={{ scaleY: progress }} />
           </li>
@@ -30,7 +30,7 @@ export default function Leadership() {
             const image = <Cover photos={photos} alt={e.organisation} imageKey={e.imageKey} motif={e.motif} icon={e.icon} warm />
             return (
               <li key={e.organisation} className="relative">
-                <span aria-hidden="true" className="absolute top-8 -left-8 ml-[1.5px] h-2.5 w-2.5 rotate-45 bg-warm shadow-[0_0_0_5px_var(--bg)] sm:-left-12 sm:ml-[7.5px]" />
+                <span aria-hidden="true" className="absolute top-8 -left-7 ml-[1.5px] h-2.5 w-2.5 rotate-45 bg-warm shadow-[0_0_0_5px_var(--bg)] sm:-left-12 sm:ml-[7.5px]" />
                 <Reveal>
                   <Card warm className="grid overflow-hidden md:grid-cols-[1fr_1.35fr]">
                     {photos.length ? (
@@ -39,8 +39,8 @@ export default function Leadership() {
                         {image}
                       </button>
                     ) : <div className="aspect-[16/10] md:aspect-auto md:min-h-60">{image}</div>}
-                    <div className="flex flex-col justify-center p-6 sm:p-8">
-                      <h3 className="text-2xl font-bold">{e.organisation}</h3>
+                    <div className="flex flex-col justify-center p-5 sm:p-8">
+                      <h3 className="text-[1.35rem] leading-snug font-bold sm:text-2xl">{e.organisation}</h3>
                       <p className="mt-1.5 text-lg text-warm">{e.role}</p>
                       {e.period && <p className="mt-1 font-mono text-[13px] text-muted">{e.period}</p>}
                       <DevNote>{e.devNote}</DevNote>
