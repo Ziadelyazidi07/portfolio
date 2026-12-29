@@ -121,6 +121,7 @@ export default function Home() {
 
       <section className="wrap-page pt-18 sm:pt-24">
         <SectionTitle title="Engagé hors du code" to="/leadership" linkLabel="Mes engagements" />
+        <p className="-mt-3 mb-8 max-w-3xl text-muted">Plus de 2 000 participants gérés, plus de 50 bénévoles coordonnés, trois remises de diplômes de l’EHEIM et trois éditions du NASA Space Apps Challenge Oujda.</p>
         <div className="grid gap-6 md:grid-cols-3">
           {community.map((e, i) => (
             <Reveal key={e.organisation} delay={i * 0.08}>

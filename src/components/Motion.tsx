@@ -54,7 +54,7 @@ export function Counter({ value }: { value: number }) {
 
   return (
     <span ref={ref}>
-      <span aria-hidden="true">{reduced ? value : shown}</span>
+      <span aria-hidden="true">{(reduced ? value : shown).toLocaleString('fr-FR')}</span>
       <span className="sr-only">{value}</span>
     </span>
   )

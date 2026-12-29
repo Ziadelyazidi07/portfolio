@@ -13,8 +13,9 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 import {
-  Banknote, BrainCircuit, CalendarDays, Cctv, ChartColumn, Code, Filter, GraduationCap,
-  Handshake, HeartPulse, Lightbulb, Megaphone, Network, Send, Smartphone, Users, Workflow,
+  Banknote, BrainCircuit, Building2, Bus, CalendarDays, Cctv, ChartColumn, Code, Droplet, Filter, Gamepad2,
+  Gift, GraduationCap, HandHeart, Handshake, HeartPulse, Landmark, Lightbulb, Megaphone, Moon, Network,
+  Presentation, Rocket, Send, ShieldCheck, Smartphone, Users, Workflow,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -99,11 +100,23 @@ export interface Project {
   featured?: boolean
 }
 
+export type EventCategory = 'majeurs' | 'ceremonies' | 'humanitaire' | 'etudiant'
+
+export interface EventItem {
+  title: string
+  description: string
+  /** Faits courts : nombre de participants, éditions… */
+  facts?: string[]
+  icon: LucideIcon
+}
+
 export interface Engagement {
   role: string
   organisation: string
   period?: string
   description: string
+  /** Périmètre de la mission, affiché en étiquettes. */
+  scope?: string[]
   highlights?: string[]
   imageKey: string
   motif: Motif
@@ -236,7 +249,7 @@ export const education: EducationStep[] = [
       { label: 'Munisys', detail: 'Stage PFA, filtres d’un tableau de bord BI', slug: 'munisys' },
       { label: 'HARV', detail: 'Projet de synthèse, gestion scolaire', slug: 'harv' },
     ],
-    engagement: ['Rotary Club Oujda, responsable image publique et effectif', 'Rotaract EHEIM, président de 2024 à 2026', 'BDE EHEIM, vice-président et event manager'],
+    engagement: ['Rotary Club Oujda, responsable image publique et effectif', 'Rotaract Club EHEIM, fondateur et président de 2024 à 2026', 'BDE EHEIM Leaders, vice-président et responsable général événementiel'],
   },
   {
     title: 'Cycle préparatoire intégré',
@@ -781,28 +794,9 @@ export const projects: Project[] = [
 
 export const engagements: Engagement[] = [
   {
-    role: 'Responsable image publique et effectif', organisation: 'Rotary Club Oujda', period: 'Depuis 2026',
-    description: 'Je fais connaître les actions du club et je suis l’évolution de ses membres.',
-    imageKey: 'rotary', motif: 'orbit', icon: Handshake, featured: true,
-  },
-  {
-    role: 'Adjoint du Représentant Régional du Rotaract (ARRD)', organisation: 'Rotaract, Région de l’Oriental, District 9010',
-    description: 'J’épaule le Représentant Régional et fais le lien entre les clubs Rotaract de l’Oriental.',
-    imageKey: 'arrd', motif: 'nodes', icon: Network, featured: true,
-  },
-  {
-    role: 'Past President & Advisor', organisation: 'Club Rotaract EHEIM', period: 'Président 2024–2026',
-    description: 'Après avoir présidé le club, je conseille l’équipe qui a pris la suite.',
-    imageKey: 'rotaract-eheim', motif: 'orbit', icon: Users,
-  },
-  {
-    role: 'Advisor', organisation: 'Club Rotaract FMPO',
-    description: 'J’accompagne le club de la Faculté de Médecine et de Pharmacie d’Oujda dans son organisation et ses projets.',
-    imageKey: 'rotaract-fmpo', motif: 'layers', icon: Lightbulb,
-  },
-  {
-    role: 'Vice-Président & Event Manager', organisation: 'BDE EHEIM', period: 'Depuis 2023',
-    description: 'J’organise les temps forts de la vie étudiante, de l’idée au jour J.',
+    role: 'Vice-Président & Responsable Général Événementiel', organisation: 'BDE EHEIM Leaders', period: 'Depuis 2023',
+    description: 'Je pilote de bout en bout les événements académiques, culturels, sociaux et scientifiques de l’école.',
+    scope: ['Budget', 'Logistique', 'Prestataires', 'Sécurité', 'Commissions'],
     highlights: [
       'Semaine d’intégration',
       'Microsoft Tech Day Oujda',
@@ -812,11 +806,83 @@ export const engagements: Engagement[] = [
     imageKey: 'bde', motif: 'grid', icon: CalendarDays, featured: true,
   },
   {
+    role: 'Responsable Image Publique & Responsable Effectif', organisation: 'Rotary Club Oujda', period: 'Depuis 2026',
+    description: 'Je porte la communication et l’image institutionnelle du club, et je développe ses effectifs.',
+    scope: ['Communication', 'Image institutionnelle', 'Développement des effectifs'],
+    imageKey: 'rotary', motif: 'orbit', icon: Handshake, featured: true,
+  },
+  {
+    role: 'Conseiller (Advisor)', organisation: 'Rotaract Club EHEIM & Rotaract Club FMPO',
+    description: 'J’accompagne les équipes des deux clubs, celui de l’EHEIM et celui de la Faculté de Médecine et de Pharmacie d’Oujda.',
+    scope: ['Encadrement stratégique', 'Supervision des événements'],
+    imageKey: 'rotaract-fmpo', motif: 'layers', icon: Lightbulb,
+  },
+  {
+    role: 'Fondateur & Ex-Président', organisation: 'Rotaract Club EHEIM', period: 'Président 2024–2026',
+    description: 'J’ai créé le club, puis je l’ai présidé avant de passer le relais.',
+    scope: ['Caravanes', 'Actions humanitaires', 'Événements sociaux'],
+    imageKey: 'rotaract-eheim', motif: 'orbit', icon: Users,
+  },
+  {
+    role: 'Adjoint du Représentant Régional du Rotaract (ARRD)', organisation: 'Rotaract, Région de l’Oriental, District 9010',
+    description: 'J’épaule le Représentant Régional et fais le lien entre les clubs Rotaract de l’Oriental.',
+    imageKey: 'arrd', motif: 'nodes', icon: Network, featured: true,
+  },
+  {
     role: 'Team Leader', organisation: 'Enactus EHEIM Oujda',
     devNote: import.meta.env.DEV ? 'Voir NOTES.local.md.' : undefined,
     description: 'J’ai mené une équipe étudiante autour de l’entrepreneuriat social.',
     imageKey: 'enactus', motif: 'bars', icon: Lightbulb,
   },
+]
+
+export const leadershipFigures: { value: number; suffix?: string; label: string; detail: string }[] = [
+  { value: 2000, suffix: '+', label: 'participants gérés', detail: 'Congrès International de l’Entreprise' },
+  { value: 50, suffix: '+', label: 'bénévoles coordonnés', detail: 'En simultané' },
+  { value: 3, label: 'remises de diplômes', detail: 'Éditions consécutives à l’EHEIM' },
+  { value: 3, label: 'NASA Space Apps Challenge Oujda', detail: '2022, 2023, puis co-lead en 2024' },
+]
+
+export const eventCategories: { id: EventCategory; label: string; title: string; events: EventItem[] }[] = [
+  {
+    id: 'majeurs', label: 'Majeurs', title: 'Majeurs & institutionnels',
+    events: [
+      { title: 'Congrès International de l’Entreprise', icon: Landmark, facts: ['+2 000 participants', 'Accueil VIP'], description: 'Accueil du Wali de la Région de l’Oriental et des invités officiels.' },
+      { title: 'NASA Space Apps Challenge Oujda', icon: Rocket, facts: ['+150 participants', '2022 et 2023', 'Co-lead 2024'], description: 'Organisation du hackathon et relations avec les sponsors et partenaires.' },
+      { title: 'Journées d’Entreprise & Forum de Recrutement', icon: Building2, facts: ['2 éditions'], description: 'Mise en relation des étudiants et des recruteurs.' },
+    ],
+  },
+  {
+    id: 'ceremonies', label: 'Cérémonies & académique', title: 'Cérémonies officielles & académiques',
+    events: [
+      { title: 'Remises des diplômes de l’EHEIM', icon: GraduationCap, facts: ['3 années consécutives'], description: 'Protocole d’État, scénographie, gestion des flux, accueil des familles et des VIP.' },
+      { title: 'Cérémonies d’ouverture et de clôture', icon: Megaphone, description: 'Les temps officiels qui ouvrent et ferment l’année académique.' },
+      { title: 'Séminaires & formations étudiantes', icon: Presentation, facts: ['Soft skills', 'Technique'], description: 'Programmation et organisation de sessions pour les étudiants.' },
+    ],
+  },
+  {
+    id: 'humanitaire', label: 'Humanitaire', title: 'Caravanes & actions humanitaires',
+    events: [
+      { title: 'Caravanes éducatives et associatives', icon: Bus, facts: ['Région de l’Oriental'], description: 'Des actions éducatives et associatives menées sur le terrain.' },
+      { title: 'Action Aïd Al-Fitr (Aïd Sghir)', icon: Gift, facts: ['Écoles en douar'], description: 'Une action pour les élèves d’écoles rurales près d’Oujda.' },
+      { title: 'Ramadan & Solidarité', icon: HandHeart, description: 'Paniers alimentaires (9offaf), sachets Ftour et Ftours collectifs.' },
+      { title: 'Journée de Don de Sang', icon: Droplet, description: 'Mobilisation des donneurs et organisation de la journée.' },
+    ],
+  },
+  {
+    id: 'etudiant', label: 'Vie étudiante', title: 'Vie étudiante, culture & cohésion',
+    events: [
+      { title: 'Soirées traditionnelles & Ftours étudiants', icon: Moon, description: 'Des moments collectifs autour de la culture marocaine.' },
+      { title: 'Journées Gaming & Soirées Cinéma', icon: Gamepad2, description: 'Des rendez-vous conviviaux pour créer du lien entre étudiants.' },
+    ],
+  },
+]
+
+export const leadSkills: { title: string; text: string; icon: LucideIcon }[] = [
+  { title: 'Direction d’événements', icon: ShieldCheck, text: 'Gestion du stress, des risques et de la sécurité, pour plus de 2 000 personnes.' },
+  { title: 'Négociation & sponsoring B2B', icon: Handshake, text: 'Recherche de sponsors et négociation avec les partenaires et les prestataires.' },
+  { title: 'Leadership & management d’équipe', icon: Users, text: 'Coordination de plus de 50 bénévoles en même temps.' },
+  { title: 'Rigueur & protocole', icon: Landmark, text: 'Codes diplomatiques, cérémonials officiels et accueil de VIP.' },
 ]
 
 /* ───────────────────────────── Certifications ───────────────────────────── */
