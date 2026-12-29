@@ -829,8 +829,7 @@ export const engagements: Engagement[] = [
     imageKey: 'arrd', motif: 'nodes', icon: Network, featured: true,
   },
   {
-    role: 'Team Leader', organisation: 'Enactus EHEIM Oujda',
-    devNote: import.meta.env.DEV ? 'Voir NOTES.local.md.' : undefined,
+    role: 'Fondateur', organisation: 'Enactus EHEIM Oujda',
     description: 'J’ai mené une équipe étudiante autour de l’entrepreneuriat social.',
     imageKey: 'enactus', motif: 'bars', icon: Lightbulb,
   },
