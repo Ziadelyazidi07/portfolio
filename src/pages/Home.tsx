@@ -129,9 +129,9 @@ export default function Home() {
               <Card lift className="flex h-full flex-col overflow-hidden">
                 <div className="aspect-[16/10]"><Cover photos={photosFor(e.imageKey)} alt={e.organisation} imageKey={e.imageKey} motif={e.motif} icon={e.icon} /></div>
                 <div className="p-5 sm:p-6">
-                  <h3 className="text-xl font-bold"><Link to="/leadership" className="cover-link">{e.organisation}</Link></h3>
+                  <h3 className="text-xl font-bold"><Link to={`/leadership?mandat=${e.id}`} className="cover-link">{e.organisation}</Link></h3>
                   <p className="mt-1.5 text-muted">{e.role}</p>
-                  {e.period && <p className="mt-1 text-sm text-muted">{e.period}</p>}
+                  {e.mandat && <p className="mt-1 text-sm text-muted">{e.mandat}</p>}
                 </div>
               </Card>
             </Reveal>
